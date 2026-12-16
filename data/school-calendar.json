@@ -1,0 +1,17 @@
+{
+  "course": "2026-27",
+  "file": "https://www.comunidad.madrid/docs/2026-10/calendario-escolar_26-27.pdf?VersionId=TMm19LC9asrZNLdrBtdv_avtVNWH77h8",
+  "firstDay": "2026-09-07",
+  "lastDay": "2027-06-18",
+  "ranges": [
+    { "start": "2026-10-12", "end": "2026-10-12", "name": { "es": "Fiesta Nacional", "en": "National Day", "ru": "Национальный день Испании" } },
+    { "start": "2026-11-02", "end": "2026-11-02", "name": { "es": "Todos los Santos", "en": "All Saints’ holiday", "ru": "День всех святых" } },
+    { "start": "2026-12-07", "end": "2026-12-08", "name": { "es": "Puente de diciembre", "en": "December long weekend", "ru": "Декабрьские праздники" } },
+    { "start": "2026-12-23", "end": "2027-01-06", "name": { "es": "Vacaciones de Navidad", "en": "Christmas holidays", "ru": "Рождественские каникулы" } },
+    { "start": "2027-01-07", "end": "2027-01-08", "name": { "es": "Día no lectivo", "en": "No school", "ru": "Неучебный день" } },
+    { "start": "2027-02-12", "end": "2027-02-12", "name": { "es": "Día no lectivo", "en": "No school", "ru": "Неучебный день" } },
+    { "start": "2027-02-15", "end": "2027-02-15", "name": { "es": "Día no lectivo", "en": "No school", "ru": "Неучебный день" } },
+    { "start": "2027-03-19", "end": "2027-03-28", "name": { "es": "Vacaciones de Semana Santa", "en": "Easter holidays", "ru": "Пасхальные каникулы" } },
+    { "start": "2027-03-29", "end": "2027-03-29", "name": { "es": "Día no lectivo", "en": "No school", "ru": "Неучебный день" } }
+  ]
+}

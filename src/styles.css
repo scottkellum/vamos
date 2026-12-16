@@ -1,0 +1,114 @@
+/* Cobalt, white and ochre come from the tiled name signs of the old Chamberí metro station. */
+@font-face { font-family: "Sofia Sans"; src: url(/fonts/sofia-sans-latin.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Sofia Sans"; src: url(/fonts/sofia-sans-cyrillic.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; src: url(/fonts/sofia-sans-extra-condensed-latin.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; src: url(/fonts/sofia-sans-extra-condensed-cyrillic.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#fff, #0c1226);
+  --ink: light-dark(#141b33, #e8ecf8);
+  --quiet: light-dark(#55607f, #a3aecb);
+  --line: light-dark(#ccd5ea, #2b3658);
+  --link: light-dark(#1639a6, #a5bcff);
+  --panel: #1639a6;
+  --sun: #ffc53d;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.45 "Sofia Sans", system-ui, sans-serif; }
+h1, h2, p, ul, figure { margin: 0; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.panel :focus-visible { outline-color: var(--sun); }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Language: all three are in the page; the one on <html lang> shows. */
+html[lang="es"] :is(.edition, [data-l]):not([lang="es"]),
+html[lang="en"] :is(.edition, [data-l]):not([lang="en"]),
+html[lang="ru"] :is(.edition, [data-l]):not([lang="ru"]) { display: none; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem var(--gutter); }
+.mark { font: 900 2.25rem/1 var(--display); color: var(--link); }
+.langs { display: flex; gap: clamp(.25rem, 1.5vw, .75rem); }
+.langs button { min-height: 2.75rem; padding: 0 .4rem; border: 0; background: none; color: var(--quiet); font: inherit; cursor: pointer; border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+.langs button:hover { color: var(--ink); }
+.langs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--sun); }
+
+.hero img { display: block; width: 100%; height: clamp(15rem, 52vw, 66vh); object-fit: cover; background: var(--line); }
+
+.panel { position: relative; background: var(--panel); color: #fff; margin: -3.5rem var(--gutter) 0; padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
+.panel.many { grid-template-columns: 1fr; }
+h1 { font: 800 clamp(2.75rem, 5.5vw, 4.5rem)/.88 var(--display); text-wrap: balance; }
+h1 small { display: block; margin-top: .6rem; font: 600 1rem/1.2 "Sofia Sans", sans-serif; color: var(--sun); }
+.skies { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.5rem; }
+.sky { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .75rem; color: #fff; text-decoration: none; }
+.sky > * { grid-column: 1 / -1; }
+.sky-day { font: 700 1.75rem/1 var(--display); }
+.sky:hover .sky-day { text-decoration: underline; text-decoration-thickness: 2px; }
+.sky-date, .wet { color: #d3ddff; font-size: .9375rem; }
+.sky .icon { grid-column: 1; width: 3rem; height: 3rem; margin: .5rem 0; }
+.sky .temps { grid-column: 2; white-space: nowrap; font-family: var(--display); line-height: 1; }
+.high { font-size: 3.75rem; font-weight: 800; }
+.low { font-size: 2rem; font-weight: 500; color: #d3ddff; }
+.sky-name { font-weight: 700; }
+
+.plans { padding: 0 var(--gutter); }
+section { margin-top: clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 1rem; }
+h2 { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .25rem 1rem; padding-bottom: .8rem; border-bottom: 4px solid var(--link); font: 800 clamp(3rem, 8vw, 5.5rem)/.85 var(--display); color: var(--link); }
+h2 span { font: 500 1.0625rem/1.25 "Sofia Sans", sans-serif; color: var(--ink); }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+col:nth-child(1) { width: 25%; }
+col:nth-child(2) { width: auto; }
+col:nth-child(3) { width: 13%; }
+col:nth-child(4) { width: 18%; }
+col:nth-child(5) { width: 6.5rem; }
+tbody tr { border-bottom: 1px solid var(--line); }
+tbody :is(th, td) { padding: 1rem 1.5rem 1rem 0; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+tbody :is(th, td):last-child { padding-right: 0; }
+.c-name { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; text-wrap: pretty; }
+.c-time { font-variant-numeric: tabular-nums; }
+.c-price { font-variant-numeric: tabular-nums; text-align: right !important; }
+.time { display: block; width: fit-content; }
+.time + .time { margin-top: .35rem; }
+.travel { display: block; margin-top: .35rem; color: var(--quiet); }
+.quiet { color: var(--quiet); }
+section > .quiet { padding-top: 1rem; }
+
+footer { margin-top: clamp(3rem, 7vw, 5.5rem); padding: 1.75rem var(--gutter) 2.5rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: .9375rem; }
+footer p { max-width: 70ch; }
+footer p + p { margin-top: .6rem; }
+.suggestions { display: block; width: 100%; height: 4rem; margin-top: .6rem; border: 0; color-scheme: light; }
+
+@media (max-width: 56rem) {
+  .panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 46rem) {
+  .panel { margin: 0; padding: 1.25rem var(--gutter) 1.5rem; }
+  .mark { font-size: 1.875rem; }
+  .langs button { padding: 0 .25rem; }
+  .skies { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.5rem 1rem; }
+  table, tbody { display: block; }
+  colgroup { display: none; }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: 1.1rem 0; }
+  tbody :is(th, td) { width: auto; padding: 0; }
+  .c-name { grid-column: 1; grid-row: 1; }
+  .c-price { grid-column: 2; grid-row: 1; line-height: 1.5; }
+  .c-desc, .c-time, .c-place { grid-column: 1 / -1; }
+  .time, .c-place a { display: inline-block; padding: .2rem 0; }
+  .time + .time { margin: 0 0 0 1rem; }
+  .c-time:empty, .c-place:empty { display: none; }
+}
+@media (max-width: 24rem) {
+  .skies { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+  .sky { column-gap: .5rem; }
+  .sky .icon { width: 2.25rem; height: 2.25rem; }
+  .high { font-size: 3rem; }
+  .low { font-size: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .langs, .hero, footer { display: none; } .panel { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

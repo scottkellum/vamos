@@ -1,0 +1,23 @@
+{
+  "name": "vamos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A weekly family weekend digest for Chamberí, Madrid.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node --env-file-if-exists=.env scripts/build.js",
+    "build:sample": "node scripts/build.js --sample",
+    "serve": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@google/genai": "^3.10.0",
+    "node-html-parser": "^9.0.22",
+    "sharp": "^0.35.6"
+  }
+}

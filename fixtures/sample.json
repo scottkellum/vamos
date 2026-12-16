@@ -1,0 +1,919 @@
+{
+ "version": 1,
+ "sample": true,
+ "window": [
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23"
+ ],
+ "days": [
+  {
+   "date": "2026-12-19",
+   "holiday": null,
+   "weather": {
+    "high": 13,
+    "low": 5,
+    "mm": 3.1,
+    "chance": 80,
+    "condition": "storm"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "holiday": null,
+   "weather": {
+    "high": 12,
+    "low": 5,
+    "mm": 0,
+    "chance": 41,
+    "condition": "cloudy"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "holiday": {
+    "es": "Vacaciones de Navidad",
+    "en": "Christmas holidays",
+    "ru": "Рождественские каникулы"
+   },
+   "weather": {
+    "high": 13,
+    "low": 4,
+    "mm": 0,
+    "chance": 3,
+    "condition": "fog"
+   }
+  }
+ ],
+ "events": [
+  {
+   "source": "feed",
+   "title": "Escuela de pequeños artesanos navideños",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Escuela-de-pequenos-artesanos-navidenos/?vgnextfmt=default&vgnextoid=47555cc2205d1a10VgnVCM100000891ecb1aRCRD&vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD",
+   "summary": "A workshop where children make their own Christmas crafts.",
+   "venue": "Centro Cultural Galileo (Chamberí)",
+   "address": "CALLE GALILEO 39, 28015 MADRID",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Escuela de pequeños artesanos navideños",
+     "summary": "Taller en el que los niños hacen sus propias manualidades de Navidad.",
+     "travel": ""
+    },
+    "en": {
+     "title": "School for little Christmas craftspeople",
+     "summary": "A workshop where children make their own Christmas crafts.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Школа маленьких рождественских мастеров",
+     "summary": "Мастерская, где дети своими руками делают рождественские поделки.",
+     "travel": ""
+    }
+   },
+   "id": "i1"
+  },
+  {
+   "source": "feed",
+   "title": "Música coral: Iris de Coslada",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Musica-coral-Iris-de-Coslada/?vgnextfmt=default&vgnextoid=e039fd8b035d1a10VgnVCM200000f921e388RCRD&vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD",
+   "summary": "A Christmas concert by the Iris de Coslada choir, part of Chamberí’s choral season.",
+   "venue": "Chamberí",
+   "address": "",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Música coral: Iris de Coslada",
+     "summary": "Concierto navideño del coro Iris de Coslada dentro del ciclo coral de Chamberí.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Choral music: Iris de Coslada",
+     "summary": "A Christmas concert by the Iris de Coslada choir, part of Chamberí’s choral season.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Хоровая музыка: Iris de Coslada",
+     "summary": "Рождественский концерт хора Iris de Coslada в рамках хоровой программы Чамбери.",
+     "travel": ""
+    }
+   },
+   "id": "i2"
+  },
+  {
+   "source": "feed",
+   "title": "Salida Multiaventura",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Salida-Multiaventura/?vgnextfmt=default&vgnextoid=b40953071292d910VgnVCM200000f921e388RCRD&vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD",
+   "summary": "An outing with adventure activities organised by the Chamberí district.",
+   "venue": "Centro Cultural Galileo (Chamberí)",
+   "address": "CALLE GALILEO 39, 28015 MADRID",
+   "sessions": [
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 3,
+   "text": {
+    "es": {
+     "title": "Salida Multiaventura",
+     "summary": "Excursión con actividades de aventura organizada por el distrito de Chamberí.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Multi-adventure outing",
+     "summary": "An outing with adventure activities organised by the Chamberí district.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Поездка «Мультиприключение»",
+     "summary": "Выезд с приключенческими занятиями, организованный районом Чамбери.",
+     "travel": ""
+    }
+   },
+   "id": "i3"
+  },
+  {
+   "source": "feed",
+   "title": "Belenes",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Agenda-de-actividades-de-Chamberi/Belenes/?vgnextfmt=default&vgnextoid=96c55cc2205d1a10VgnVCM100000891ecb1aRCRD&vgnextchannel=bbcff33afeee4910VgnVCM2000001f4a900aRCRD",
+   "summary": "A display of nativity scenes at the Galileo cultural centre, open until after Three Kings’ Day.",
+   "venue": "Centro Cultural Galileo (Chamberí)",
+   "address": "CALLE GALILEO 39, 28015 MADRID",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Belenes",
+     "summary": "Exposición de belenes en el Centro Cultural Galileo, abierta hasta después de Reyes.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Nativity scenes",
+     "summary": "A display of nativity scenes at the Galileo cultural centre, open until after Three Kings’ Day.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Рождественские вертепы",
+     "summary": "Выставка рождественских вертепов в культурном центре Галилео, открыта до Дня волхвов.",
+     "travel": ""
+    }
+   },
+   "id": "i4"
+  },
+  {
+   "source": "feed",
+   "title": "25 días, 25 historias por descubrir",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/25-dias-25-historias-por-descubrir/?vgnextfmt=default&vgnextoid=7929cc9b239e1a10VgnVCM100000891ecb1aRCRD&vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD",
+   "summary": "An Advent calendar at the library, with a story for each day of December.",
+   "venue": "Biblioteca Pública Municipal San Fermín (Usera)",
+   "address": "AVENIDA SAN FERMIN 10, 28041 MADRID",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "25 días, 25 historias por descubrir",
+     "summary": "Calendario de Adviento en la biblioteca: una historia para cada día de diciembre.",
+     "travel": ""
+    },
+    "en": {
+     "title": "25 days, 25 stories to discover",
+     "summary": "An Advent calendar at the library, with a story for each day of December.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "25 дней, 25 историй",
+     "summary": "Адвент-календарь в библиотеке: по одной истории на каждый день декабря.",
+     "travel": ""
+    }
+   },
+   "id": "i5"
+  },
+  {
+   "source": "feed",
+   "title": "25 años del Museo de San Isidro",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/25-anos-del-Museo-de-San-Isidro-Los-Origenes-de-Madrid/?vgnextfmt=default&vgnextoid=39b35c3f9fe7f910VgnVCM200000f921e388RCRD&vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD",
+   "summary": "An anniversary exhibition at the museum devoted to the origins of Madrid.",
+   "venue": "Museo de San Isidro. Los Orígenes de Madrid",
+   "address": "PLAZA SAN ANDRES 2, 28005 MADRID",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "25 años del Museo de San Isidro",
+     "summary": "Exposición de aniversario en el museo dedicado a los orígenes de Madrid.",
+     "travel": ""
+    },
+    "en": {
+     "title": "25 years of the San Isidro Museum",
+     "summary": "An anniversary exhibition at the museum devoted to the origins of Madrid.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "25 лет музею Сан-Исидро",
+     "summary": "Юбилейная выставка в музее, посвящённом истокам Мадрида.",
+     "travel": ""
+    }
+   },
+   "id": "i6"
+  },
+  {
+   "source": "sample",
+   "title": "Cambio de guardia en el Palacio Real",
+   "url": "https://www.madridcitytourism.com/en/whats-on/changing-guard-royal-palace",
+   "summary": "Sentries on foot and on horseback change every 30 minutes to fife and drum.",
+   "venue": "Palacio Real de Madrid, Puerta del Príncipe",
+   "address": "Calle de Bailén, 28071 Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "free"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Cambio de guardia en el Palacio Real",
+     "summary": "Centinelas a pie y a caballo se relevan cada 30 minutos al son de pífano y tambor.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Changing of the Guard at the Royal Palace",
+     "summary": "Sentries on foot and on horseback change every 30 minutes to fife and drum.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Смена караула у Королевского дворца",
+     "summary": "Пешие и конные часовые сменяются каждые 30 минут под флейту и барабан.",
+     "travel": ""
+    }
+   },
+   "id": "i7"
+  },
+  {
+   "source": "sample",
+   "title": "Feria Mercado de Artesanía",
+   "url": "https://www.madridcitytourism.com/en/whats-on/madrid-arts-and-crafts-fair",
+   "summary": "130 stalls of potters, toy makers, glassmakers and engravers between Colón and Cibeles.",
+   "venue": "Paseo de Recoletos",
+   "address": "Paseo de Recoletos, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": "11:00",
+     "end": "21:00"
+    },
+    {
+     "date": "2026-12-20",
+     "start": "11:00",
+     "end": "21:00"
+    },
+    {
+     "date": "2026-12-23",
+     "start": "11:00",
+     "end": "21:00"
+    }
+   ],
+   "price": {
+    "kind": "free"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Feria Mercado de Artesanía",
+     "summary": "Ciento treinta puestos de ceramistas, jugueteros, vidrieros y grabadores entre Colón y Cibeles.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Madrid Arts and Crafts Fair",
+     "summary": "130 stalls of potters, toy makers, glassmakers and engravers between Colón and Cibeles.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Ярмарка ремёсел",
+     "summary": "130 прилавков с керамикой, игрушками, стеклом и гравюрами между Колон и Сибелес.",
+     "travel": ""
+    }
+   },
+   "id": "i8"
+  },
+  {
+   "source": "sample",
+   "title": "Cortylandia",
+   "url": "https://www.madridcitytourism.com/en/whats-on/cortylandia-el-corte-ingles-preciados-callao",
+   "summary": "An 11-minute show with 30 moving characters in a snowy ski resort.",
+   "venue": "El Corte Inglés Preciados",
+   "address": "Calle de Preciados, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "free"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Cortylandia",
+     "summary": "Espectáculo de 11 minutos con 30 personajes animados en una estación de esquí nevada.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Cortylandia",
+     "summary": "An 11-minute show with 30 moving characters in a snowy ski resort.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Кортиландия",
+     "summary": "Одиннадцатиминутное представление: 30 движущихся персонажей на снежном курорте.",
+     "travel": ""
+    }
+   },
+   "id": "i9"
+  },
+  {
+   "source": "sample",
+   "title": "Circo Price en Navidad: Raluy Legacy",
+   "url": "https://www.madridcitytourism.com/en/whats-on/circo-price-christmas-teatro-circo-price",
+   "summary": "Acrobatics, juggling and comedy from one of Spain’s oldest circus families.",
+   "venue": "Teatro Circo Price",
+   "address": "Ronda de Atocha 35, 28012 Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Circo Price en Navidad: Raluy Legacy",
+     "summary": "Acrobacias, malabares y humor con una de las familias de circo más antiguas de España.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Circo Price at Christmas: Raluy Legacy",
+     "summary": "Acrobatics, juggling and comedy from one of Spain’s oldest circus families.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Рождество в цирке Прайс: Raluy Legacy",
+     "summary": "Акробатика, жонглирование и клоунада одной из старейших цирковых семей Испании.",
+     "travel": ""
+    }
+   },
+   "id": "i10"
+  },
+  {
+   "source": "sample",
+   "title": "Luces de Navidad",
+   "url": "https://www.madridcitytourism.com/en/whats-on/christmas-lights-madrid",
+   "summary": "More than 250 streets and squares lit up, some with designs drawn by schoolchildren.",
+   "venue": "Gran Vía",
+   "address": "Gran Vía, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": "18:00",
+     "end": "01:00"
+    },
+    {
+     "date": "2026-12-20",
+     "start": "18:00",
+     "end": "00:00"
+    },
+    {
+     "date": "2026-12-23",
+     "start": "18:00",
+     "end": "00:00"
+    }
+   ],
+   "price": {
+    "kind": "free"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Luces de Navidad",
+     "summary": "Más de 250 calles y plazas iluminadas, algunas con diseños hechos por niños de primaria.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Christmas lights",
+     "summary": "More than 250 streets and squares lit up, some with designs drawn by schoolchildren.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Рождественская иллюминация",
+     "summary": "Более 250 украшенных улиц и площадей, часть узоров придумали школьники.",
+     "travel": ""
+    }
+   },
+   "id": "i11"
+  },
+  {
+   "source": "sample",
+   "title": "El universo freudiano de Dalí",
+   "url": "https://www.madridcitytourism.com/en/whats-on/dalis-freudian-universe-thyssen-bornemisza-national-museum",
+   "summary": "Seven sections on how Freud’s writing shaped Dalí’s painting.",
+   "venue": "Museo Nacional Thyssen-Bornemisza",
+   "address": "Paseo del Prado 8, 28014 Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-20",
+     "start": null,
+     "end": null
+    },
+    {
+     "date": "2026-12-23",
+     "start": null,
+     "end": null
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 2,
+   "text": {
+    "es": {
+     "title": "El universo freudiano de Dalí",
+     "summary": "Siete salas sobre la huella de Freud en la pintura de Dalí.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Dalí’s Freudian Universe",
+     "summary": "Seven sections on how Freud’s writing shaped Dalí’s painting.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Фрейдистская вселенная Дали",
+     "summary": "Семь разделов о том, как тексты Фрейда повлияли на живопись Дали.",
+     "travel": ""
+    }
+   },
+   "id": "i12"
+  }
+ ],
+ "around": [
+  {
+   "source": "sample",
+   "title": "Paseo por el valle de la Fuenfría",
+   "url": "https://www.parquenacionalsierraguadarrama.es/es/",
+   "summary": "Pine-forest paths in the Guadarrama mountains, with flat stretches for short legs.",
+   "venue": "Cercedilla",
+   "address": "Cercedilla, Madrid",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Paseo por el valle de la Fuenfría",
+     "summary": "Sendas entre pinos en la sierra de Guadarrama, con tramos llanos para piernas cortas.",
+     "travel": "Cercanías C-8 hasta Cercedilla y autobús o paseo hasta el valle"
+    },
+    "en": {
+     "title": "Walk in the Fuenfría valley",
+     "summary": "Pine-forest paths in the Guadarrama mountains, with flat stretches for short legs.",
+     "travel": "Cercanías C-8 to Cercedilla, then a bus or a walk to the valley"
+    },
+    "ru": {
+     "title": "Прогулка по долине Фуэнфрия",
+     "summary": "Тропы в сосновом лесу гор Гвадаррама, есть ровные участки для малышей.",
+     "travel": "Cercanías C-8 до Cercedilla, затем автобус или пешком"
+    }
+   },
+   "minutes": 80,
+   "travel": "Cercanías C-8 to Cercedilla, then a bus or a walk to the valley",
+   "id": "i13"
+  },
+  {
+   "source": "sample",
+   "title": "San Lorenzo de El Escorial",
+   "url": "https://www.patrimonionacional.es/visita/real-monasterio-de-san-lorenzo-de-el-escorial",
+   "summary": "A monastery, gardens and an old town to stroll at the foot of Mount Abantos.",
+   "venue": "Real Monasterio de San Lorenzo de El Escorial",
+   "address": "San Lorenzo de El Escorial, Madrid",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "San Lorenzo de El Escorial",
+     "summary": "Monasterio, jardines y un casco antiguo para pasear a los pies del monte Abantos.",
+     "travel": "Cercanías C-3 hasta El Escorial y paseo cuesta arriba o autobús urbano"
+    },
+    "en": {
+     "title": "San Lorenzo de El Escorial",
+     "summary": "A monastery, gardens and an old town to stroll at the foot of Mount Abantos.",
+     "travel": "Cercanías C-3 to El Escorial, then a walk uphill or a local bus"
+    },
+    "ru": {
+     "title": "Сан-Лоренсо-де-Эль-Эскориал",
+     "summary": "Монастырь, сады и старый город у подножия горы Абантос.",
+     "travel": "Cercanías C-3 до El Escorial, затем пешком в гору или на автобусе"
+    }
+   },
+   "minutes": 75,
+   "travel": "Cercanías C-3 to El Escorial, then a walk uphill or a local bus",
+   "id": "i14"
+  },
+  {
+   "source": "sample",
+   "title": "Alcalá de Henares",
+   "url": "https://www.turismoalcala.es/",
+   "summary": "Arcaded streets, storks on the rooftops and the house where Cervantes was born.",
+   "venue": "Plaza de Cervantes",
+   "address": "Plaza de Cervantes, Alcalá de Henares",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Alcalá de Henares",
+     "summary": "Calles con soportales, cigüeñas en los tejados y la casa natal de Cervantes.",
+     "travel": "Cercanías C-2 o C-7 hasta Alcalá de Henares y 10 minutos a pie"
+    },
+    "en": {
+     "title": "Alcalá de Henares",
+     "summary": "Arcaded streets, storks on the rooftops and the house where Cervantes was born.",
+     "travel": "Cercanías C-2 or C-7 to Alcalá de Henares, then a 10-minute walk"
+    },
+    "ru": {
+     "title": "Алькала-де-Энарес",
+     "summary": "Улицы с аркадами, аисты на крышах и дом, где родился Сервантес.",
+     "travel": "Cercanías C-2 или C-7 до Alcalá de Henares, затем 10 минут пешком"
+    }
+   },
+   "minutes": 60,
+   "travel": "Cercanías C-2 or C-7 to Alcalá de Henares, then a 10-minute walk",
+   "id": "i15"
+  },
+  {
+   "source": "sample",
+   "title": "Palacio y jardines de Aranjuez",
+   "url": "https://www.patrimonionacional.es/visita/palacio-real-de-aranjuez",
+   "summary": "Flat avenues beside the Tagus, fountains and plenty of room to run.",
+   "venue": "Palacio Real de Aranjuez",
+   "address": "Plaza de Parejas, Aranjuez",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Palacio y jardines de Aranjuez",
+     "summary": "Avenidas llanas junto al Tajo, fuentes y mucho sitio para correr.",
+     "travel": "Cercanías C-3 hasta Aranjuez y 15 minutos a pie"
+    },
+    "en": {
+     "title": "Palace and gardens of Aranjuez",
+     "summary": "Flat avenues beside the Tagus, fountains and plenty of room to run.",
+     "travel": "Cercanías C-3 to Aranjuez, then a 15-minute walk"
+    },
+    "ru": {
+     "title": "Дворец и сады Аранхуэса",
+     "summary": "Ровные аллеи вдоль Тахо, фонтаны и много места, чтобы побегать.",
+     "travel": "Cercanías C-3 до Aranjuez, затем 15 минут пешком"
+    }
+   },
+   "minutes": 70,
+   "travel": "Cercanías C-3 to Aranjuez, then a 15-minute walk",
+   "id": "i16"
+  },
+  {
+   "source": "sample",
+   "title": "Casa de Campo",
+   "url": "https://www.esmadrid.com/en/tourist-information/casa-de-campo",
+   "summary": "Madrid’s largest park, with a lake, pine woods and wide paths for scooters.",
+   "venue": "Casa de Campo",
+   "address": "Casa de Campo, Madrid",
+   "sessions": [],
+   "price": {
+    "kind": "free"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Casa de Campo",
+     "summary": "El mayor parque de Madrid: lago, pinares y caminos anchos para ir en patinete.",
+     "travel": "Metro línea 10 hasta Lago"
+    },
+    "en": {
+     "title": "Casa de Campo",
+     "summary": "Madrid’s largest park, with a lake, pine woods and wide paths for scooters.",
+     "travel": "Metro line 10 to Lago"
+    },
+    "ru": {
+     "title": "Каса-де-Кампо",
+     "summary": "Самый большой парк Мадрида: озеро, сосны и широкие дорожки для самокатов.",
+     "travel": "Метро, линия 10 до Lago"
+    }
+   },
+   "minutes": 35,
+   "travel": "Metro line 10 to Lago",
+   "id": "i17"
+  }
+ ],
+ "getaways": [
+  {
+   "source": "sample",
+   "title": "Segovia",
+   "url": "https://www.turismodesegovia.com/es/",
+   "summary": "A Roman aqueduct, a storybook castle and roast suckling pig for lunch.",
+   "venue": "Segovia",
+   "address": "Segovia",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Segovia",
+     "summary": "El acueducto romano, un alcázar de cuento y cochinillo para comer.",
+     "travel": "AVE o Avant desde Chamartín hasta Segovia Guiomar y autobús urbano al acueducto"
+    },
+    "en": {
+     "title": "Segovia",
+     "summary": "A Roman aqueduct, a storybook castle and roast suckling pig for lunch.",
+     "travel": "AVE or Avant from Chamartín to Segovia Guiomar, then the city bus to the aqueduct"
+    },
+    "ru": {
+     "title": "Сеговия",
+     "summary": "Римский акведук, сказочный замок и жареный поросёнок на обед.",
+     "travel": "AVE или Avant из Chamartín до Segovia Guiomar, затем городской автобус"
+    }
+   },
+   "minutes": 75,
+   "travel": "AVE or Avant from Chamartín to Segovia Guiomar, then the city bus to the aqueduct",
+   "id": "i18"
+  },
+  {
+   "source": "sample",
+   "title": "Toledo",
+   "url": "https://turismo.toledo.es/",
+   "summary": "City walls, bridges over the Tagus and marzipan in the weeks around Christmas.",
+   "venue": "Toledo",
+   "address": "Toledo",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Toledo",
+     "summary": "Murallas, puentes sobre el Tajo y mazapán en las semanas de Navidad.",
+     "travel": "Avant desde Atocha hasta Toledo y autobús o escaleras mecánicas al casco"
+    },
+    "en": {
+     "title": "Toledo",
+     "summary": "City walls, bridges over the Tagus and marzipan in the weeks around Christmas.",
+     "travel": "Avant from Atocha to Toledo, then a bus or the escalators to the old town"
+    },
+    "ru": {
+     "title": "Толедо",
+     "summary": "Крепостные стены, мосты через Тахо и марципан в рождественские недели.",
+     "travel": "Avant из Atocha до Toledo, затем автобус или эскалаторы в старый город"
+    }
+   },
+   "minutes": 80,
+   "travel": "Avant from Atocha to Toledo, then a bus or the escalators to the old town",
+   "id": "i19"
+  },
+  {
+   "source": "sample",
+   "title": "Cuenca",
+   "url": "https://visitacuenca.es/",
+   "summary": "Houses hanging over a gorge and a footbridge with dizzying views.",
+   "venue": "Casas Colgadas",
+   "address": "Cuenca",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Cuenca",
+     "summary": "Casas colgadas sobre la hoz y un puente peatonal con vistas de vértigo.",
+     "travel": "AVE desde Atocha o Chamartín hasta Cuenca Fernando Zóbel y autobús urbano"
+    },
+    "en": {
+     "title": "Cuenca",
+     "summary": "Houses hanging over a gorge and a footbridge with dizzying views.",
+     "travel": "AVE from Atocha or Chamartín to Cuenca Fernando Zóbel, then the city bus"
+    },
+    "ru": {
+     "title": "Куэнка",
+     "summary": "Дома, нависшие над ущельем, и пешеходный мост с захватывающим видом.",
+     "travel": "AVE из Atocha или Chamartín до Cuenca Fernando Zóbel, затем автобус"
+    }
+   },
+   "minutes": 110,
+   "travel": "AVE from Atocha or Chamartín to Cuenca Fernando Zóbel, then the city bus",
+   "id": "i20"
+  },
+  {
+   "source": "sample",
+   "title": "Ávila",
+   "url": "https://www.avilaturismo.com/",
+   "summary": "A walk along the top of the medieval walls, and egg-yolk sweets for the road.",
+   "venue": "Muralla de Ávila",
+   "address": "Ávila",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Ávila",
+     "summary": "Un paseo por lo alto de la muralla medieval y yemas para el camino.",
+     "travel": "Media Distancia desde Chamartín hasta Ávila y 15 minutos a pie"
+    },
+    "en": {
+     "title": "Ávila",
+     "summary": "A walk along the top of the medieval walls, and egg-yolk sweets for the road.",
+     "travel": "Media Distancia from Chamartín to Ávila, then a 15-minute walk"
+    },
+    "ru": {
+     "title": "Авила",
+     "summary": "Прогулка по средневековой крепостной стене и сладости «йемас» в дорогу.",
+     "travel": "Media Distancia из Chamartín до Ávila, затем 15 минут пешком"
+    }
+   },
+   "minutes": 120,
+   "travel": "Media Distancia from Chamartín to Ávila, then a 15-minute walk",
+   "id": "i21"
+  },
+  {
+   "source": "sample",
+   "title": "Valladolid",
+   "url": "https://www.info.valladolid.es/",
+   "summary": "A lit-up main square, peacocks in the Campo Grande park, and tapas.",
+   "venue": "Plaza Mayor de Valladolid",
+   "address": "Valladolid",
+   "sessions": [],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Valladolid",
+     "summary": "Plaza Mayor iluminada, pavos reales en el Campo Grande y tapas.",
+     "travel": "AVE o Avant desde Chamartín hasta Valladolid-Campo Grande y 10 minutos a pie"
+    },
+    "en": {
+     "title": "Valladolid",
+     "summary": "A lit-up main square, peacocks in the Campo Grande park, and tapas.",
+     "travel": "AVE or Avant from Chamartín to Valladolid-Campo Grande, then a 10-minute walk"
+    },
+    "ru": {
+     "title": "Вальядолид",
+     "summary": "Иллюминация на главной площади, павлины в парке Campo Grande и тапас.",
+     "travel": "AVE или Avant из Chamartín до Valladolid-Campo Grande, затем 10 минут пешком"
+    }
+   },
+   "minutes": 90,
+   "travel": "AVE or Avant from Chamartín to Valladolid-Campo Grande, then a 10-minute walk",
+   "id": "i22"
+  }
+ ],
+ "suggestions": [],
+ "generatedAt": "2026-12-16T02:05:00.000Z"
+}
