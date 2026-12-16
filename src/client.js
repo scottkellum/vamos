@@ -22,16 +22,15 @@
     document.querySelector('.langs').addEventListener('click', (e) => {
       const button = e.target.closest('[data-set]');
       if (!button) return;
-      // Keep the reader at the same heading when the text changes length.
-      const heads = [...document.querySelectorAll(`.edition[lang="${lang}"] [data-place]`)];
-      const here = heads.filter((h) => h.getBoundingClientRect().top < innerHeight / 2).pop();
-      const top = here?.getBoundingClientRect().top;
+      // Keep the reader at the same plan when the text changes length: every language lists the same ones in the same order.
+      const marks = () => [...document.querySelectorAll(`.edition[lang="${lang}"] :is(section, tbody tr)`)];
+      const before = marks().map((m) => m.getBoundingClientRect().top);
+      const here = before.findLastIndex((top) => top < innerHeight / 2);
       lang = button.dataset.set;
       write(lang);
       apply(lang);
       if (place()) history.replaceState(null, '', `#${lang}-${place()}`);
-      const there = here && document.querySelector(`.edition[lang="${lang}"] [data-place="${here.dataset.place}"]`);
-      if (there && scrollY > 0) scrollBy(0, there.getBoundingClientRect().top - top);
+      if (here >= 0 && scrollY > 0) scrollBy({ top: marks()[here].getBoundingClientRect().top - before[here], behavior: 'instant' });
     });
   });
 })();

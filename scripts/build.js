@@ -115,7 +115,6 @@ export async function createEdition({ gemini, window, previous, log, fetcher }) 
 
   const { hero, files } = await heroJob;
   edition.hero = hero;
-  edition.suggestions = [...new Set(gemini.suggestions)].slice(0, 5);
   return { edition, images: files };
 }
 
@@ -130,10 +129,10 @@ export async function writeSite(dist, edition, images) {
     await writeFile(join(dist, name), data);
   }
   await mkdir(join(dist, 'fonts'), { recursive: true });
-  for (const family of ['sofia-sans', 'sofia-sans-extra-condensed']) {
+  for (const [family, axis] of [['sofia-sans', 'wght'], ['noto-serif-display', 'wdth']]) { // the "wdth" file also has every weight
     for (const subset of ['latin', 'cyrillic']) {
       await cp(
-        join(ROOT, `node_modules/@fontsource-variable/${family}/files/${family}-${subset}-wght-normal.woff2`),
+        join(ROOT, `node_modules/@fontsource-variable/${family}/files/${family}-${subset}-${axis}-normal.woff2`),
         join(dist, `fonts/${family}-${subset}.woff2`),
       );
     }

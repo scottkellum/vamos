@@ -55,4 +55,4 @@ For a real edition, run `cp .env.example .env`, add your key to `.env` (ignored 
 
 ## Before you make it public
 
-Google's [terms for search grounding](https://aistudio.google.com/docs/terms) say grounded results may be shown only to the person who submitted the prompt, with Google's search suggestions, and limit caching them. The footer shows the suggestions, but a page open to everyone may not fit those terms. Either keep the site private (Netlify can password-protect it on some plans) or set `GEMINI_SEARCH=off`, which gives fewer events.
+Google's [terms for search grounding](https://aistudio.google.com/docs/terms) say grounded results may be shown only to the person who submitted the prompt, only alongside Google's search suggestions, and limit caching them. This site deliberately leaves the suggestions out, so with search on it doesn't meet those terms, public or private. `GEMINI_SEARCH=off` avoids the problem but gives fewer events. If you leave search on, at least keep the site private (Netlify can password-protect it on some plans).

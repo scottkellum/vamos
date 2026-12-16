@@ -41,7 +41,7 @@ function timeCell(item, sessions, lang, withDay) {
   return sessions.map((s) => {
     const clock = s.start ? `${s.start}${s.end ? `–${s.end}` : ''}` : t.noTime;
     const label = withDay ? `${fmt(lang, { weekday: 'short', day: 'numeric' }).format(date(s.date))}, ${s.start ? clock : t.noTime.toLocaleLowerCase(LOCALE[lang])}` : clock;
-    return `<a class="time" href="/ics/${esc(icsName(item, s, lang))}" download title="${t.addTo}">${esc(label)}<span class="vh">. ${t.addTo}</span></a>`;
+    return `<a class="time${s.start ? '' : ' tbc'}${withDay ? ' dated' : ''}" href="/ics/${esc(icsName(item, s, lang))}" download title="${t.addTo}">${esc(label)}<span class="vh">. ${t.addTo}</span></a>`;
   }).join('\n');
 }
 
@@ -75,7 +75,8 @@ function daySection(day, items, lang) {
     .filter((x) => x.sessions.length)
     .sort((a, b) => (a.sessions[0].start || '99').localeCompare(b.sessions[0].start || '99') || b.item.fit - a.item.fit);
   return `<section id="${id}">
-<h2 id="${id}-h" data-place="${day.date}">${esc(dayName(lang, day.date))} <span>${esc(fmt(lang, { day: 'numeric', month: 'long' }).format(date(day.date)))}${day.holiday ? `<br>${esc(day.holiday[lang])}` : ''}</span></h2>
+<h2 id="${id}-h">${esc(dayName(lang, day.date))} <span>${esc(fmt(lang, { day: 'numeric', month: 'long' }).format(date(day.date)))}</span></h2>${day.holiday ? `
+<p class="holiday">${esc(day.holiday[lang])}</p>` : ''}
 ${on.length ? table(on.map((x) => row(x.item, x.sessions, lang)), lang, `${id}-h`) : `<p class="quiet">${UI[lang].emptyDay}</p>`}
 </section>`;
 }
@@ -83,7 +84,7 @@ ${on.length ? table(on.map((x) => row(x.item, x.sessions, lang)), lang, `${id}-h
 function tripSection(key, items, lang) {
   const id = `${lang}-${key}`;
   return `<section id="${id}">
-<h2 id="${id}-h" data-place="${key}">${UI[lang][key]}</h2>
+<h2 id="${id}-h">${UI[lang][key]}</h2>
 ${items.length ? table(items.map((i) => row(i, i.sessions, lang, true)), lang, `${id}-h`) : `<p class="quiet">${UI[lang].empty}</p>`}
 </section>`;
 }
@@ -122,7 +123,6 @@ function footer(e, lang) {
 <p>${t.prices}</p>
 <p>${t.updated} ${esc(updated)}. ${credit}. <a href="https://open-meteo.com/">${t.weather}</a>.</p>
 <p>${t.sources}: ${sources.map((s) => `<a href="${esc(s)}">${esc(host(s))}</a>`).filter((s, i, all) => all.indexOf(s) === i).join(', ')}.</p>
-${e.suggestions?.length ? `<p>${t.searches}</p>` : ''}
 </div>`;
 }
 
@@ -142,9 +142,10 @@ export function renderSite(e, { css, js }) {
 <title>${es.title}</title>
 <meta name="description" content="${es.description}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1639a6">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fceadb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d0f10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css.trim()}</style>
 <script>${script}</script>
@@ -166,7 +167,6 @@ ${LANGS.map((l) => `<button type="button" data-set="${l}" lang="${l}" aria-press
 ${LANGS.map((l) => edition(e, l)).join('\n')}
 <footer>
 ${LANGS.map((l) => footer(e, l)).join('\n')}
-${(e.suggestions || []).map((s) => `<iframe class="suggestions" title="Google" sandbox="allow-popups allow-popups-to-escape-sandbox" loading="lazy" srcdoc="${esc(`<base target="_blank">${s}`)}"></iframe>`).join('\n')}
 </footer>
 </body>
 </html>
@@ -176,10 +176,10 @@ ${(e.suggestions || []).map((s) => `<iframe class="suggestions" title="Google" s
     for (const s of item.sessions) for (const l of LANGS) files.set(`ics/${icsName(item, s, l)}`, ics(item, s, l, e.generatedAt));
   }
 
-  files.set('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="#1639a6"/><path d="M6 8h5.500l4.500 12 4.500-12H26l-8 18h-4Z" fill="#ffc53d"/></svg>');
+  files.set('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="#7d1a2a"/><path d="M6 8h5.500l4.500 12 4.500-12H26l-8 18h-4Z" fill="#ffbe55"/></svg>');
   files.set('edition.json', JSON.stringify(e));
   files.set('_headers', `/*
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src 'self' data: https://*.gstatic.com; font-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 /ics/*

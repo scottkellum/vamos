@@ -93,7 +93,7 @@ test('a full edition', async () => {
   assert.deepEqual(edition.days.map((d) => d.date), ['2026-12-19', '2026-12-20', '2026-12-23']);
   assert.equal(edition.days[0].weather.low, 0);
   assert.equal(edition.hero.kind, 'generated');
-  assert.equal(edition.suggestions.length, 1);
+  assert.ok(!JSON.stringify(edition).includes('search_suggestions') && edition.suggestions === undefined);
 
   const titles = edition.events.map((e) => e.title);
   assert.ok(!titles.includes('Muerto'), 'dead link dropped');

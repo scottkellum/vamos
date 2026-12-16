@@ -32,7 +32,6 @@ export class Gemini {
     this.minute = minute;
     this.retryDelay = retryDelay;
     this.log = log;
-    this.suggestions = []; // Google requires these to be shown alongside search-grounded results
     this.usage = { input: 0, output: 0 };
   }
 
@@ -58,10 +57,6 @@ export class Gemini {
         const u = result.usage || {};
         this.usage.input += (u.total_input_tokens || 0) + (u.total_tool_use_tokens || 0);
         this.usage.output += (u.total_output_tokens || 0) + (u.total_thought_tokens || 0);
-        for (const step of result.steps || []) {
-          if (step.type !== 'google_search_result') continue;
-          for (const r of step.result || []) if (r.search_suggestions) this.suggestions.push(r.search_suggestions);
-        }
         this.log(`  ${label}: ok (${model}, ${Math.round((Date.now() - started) / 1000)}s)`);
         return value;
       } catch (err) {
