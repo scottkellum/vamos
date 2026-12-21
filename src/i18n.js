@@ -1,5 +1,5 @@
-export const LOCALE = { es: 'es-ES', en: 'en-GB', ru: 'ru-RU' };
-export const LANG_NAME = { es: 'Español', en: 'English', ru: 'Русский' };
+export const LOCALE = { es: 'es-ES', en: 'en-GB', ru: 'ru-RU', pt: 'pt-PT' };
+export const LANG_NAME = { es: 'Español', en: 'English', ru: 'Русский', pt: 'Português' };
 
 export const UI = {
   es: {
@@ -49,5 +49,20 @@ export const UI = {
     sources: 'Источники', weather: 'Данные о погоде: Open-Meteo',
     sample: 'Пробный выпуск', empty: 'На этой неделе предложений в этом разделе нет.',
     emptyDay: 'На этот день планов не нашлось.',
+  },  pt: {
+    title: 'Fim de semana em Madrid',
+    description: 'Planos em família, a previsão do tempo e escapadinhas de comboio para este fim de semana em Madrid.',
+    columns: ['Nome', 'Descrição', 'Hora', 'Local', 'Preço'],
+    around: 'Arredores de Madrid', getaways: 'Escapadinhas de fim de semana',
+    noTime: 'Hora por confirmar', addTo: 'Adicionar ao calendário', map: 'Abrir no Google Maps',
+    free: 'Grátis', noPrice: 'Consultar', minutes: (n) => `${n} min de viagem`,
+    low: 'mínima', high: 'máxima', rain: 'chuva', noForecast: 'Previsão indisponível',
+    sky: { clear: 'Céu limpo', partly: 'Nuvens dispersas', cloudy: 'Nublado', fog: 'Nevoeiro', rain: 'Chuva', storm: 'Trovoada', snow: 'Neve' },
+    scene: { clear: 'Madrid com céu limpo', partly: 'Madrid com algumas nuvens', cloudy: 'Madrid sob um céu nublado', fog: 'Madrid no nevoeiro', rain: 'Madrid à chuva', storm: 'Madrid com trovoada', snow: 'Madrid com neve' },
+    generated: 'Imagem gerada com o Gemini', photo: 'Foto', cropped: 'recortada',
+    updated: 'Atualizado a', prices: 'Os preços são uma estimativa do total para dois adultos e duas crianças. Confirme horários e bilhetes antes de sair.',
+    sources: 'Fontes', weather: 'Dados meteorológicos da Open-Meteo',
+    sample: 'Edição de exemplo', empty: 'Esta semana não há sugestões nesta secção.',
+    emptyDay: 'Não encontrámos planos para este dia.',
   },
 };

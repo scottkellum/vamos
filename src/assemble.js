@@ -52,6 +52,26 @@ export function normalize(raw, source, dates) {
   return item;
 }
 
+/** Sources whose dates and times are exact: they skip link checks and the daily cap. */
+export const TRUSTED = new Set(['guide', 'feed']);
+
+/** Madrid with Kids calendar facts win; Gemini adds the summary, family price and fit. */
+export function mergeGuide(guide, enriched, dates) {
+  const byId = new Map((enriched || []).map((e) => [e?.id, e]));
+  return guide.map((g) => {
+    const e = byId.get(g.id) ? normalize(byId.get(g.id), 'guide', dates) : null;
+    // Without Gemini's estimate, four full-price tickets is the honest upper bound.
+    const fallback = g.ticket?.free ? { kind: 'free' } : g.ticket ? price({ kind: 'paid', min: g.ticket.min * 4, max: g.ticket.max * 4 }) : { kind: 'unknown' };
+    return {
+      source: 'guide', timed: g.sessions.some((s) => s.start), title: g.title, url: webUrl(g.url),
+      summary: e?.summary || text(g.description.split(/(?<=\.)\s/)[0], 200),
+      venue: g.venue, address: g.address, sessions: g.sessions,
+      price: g.ticket?.free ? { kind: 'free' } : e && e.price.kind !== 'unknown' ? e.price : fallback,
+      fit: Math.max(e?.fit ?? 4, 3),
+    };
+  });
+}
+
 /** Feed facts win; Gemini only fills the gaps. */
 export function mergeFeed(feed, enriched, dates) {
   const byId = new Map((enriched || []).map((e) => [e?.id, e]));
@@ -114,7 +134,7 @@ export function dedupe(items) {
     // Keep further performances too, except where the feed already settled the dates or times.
     const has = (date) => twin.sessions.some((s) => s.date === date);
     const extra = item.sessions.filter((t) => !twin.sessions.some((s) => s.date === t.date && s.start === t.start) &&
-      (t.start || !has(t.date)) && (twin.source !== 'feed' || (has(t.date) && !twin.timed)));
+      (t.start || !has(t.date)) && (!TRUSTED.has(twin.source) || (has(t.date) && !twin.timed)));
     twin.sessions = [...twin.sessions, ...extra].sort(bySession);
   }
   return kept;
@@ -133,7 +153,7 @@ export async function checkLink(item, fetcher = get) {
   // Search results can carry Google redirect links; store the real destination.
   const url = webUrl(res.url) && new URL(item.url).hostname.endsWith('vertexaisearch.cloud.google.com') ? res.url : item.url;
   if (!res.ok || !/html/i.test(res.headers.get('content-type') || 'html')) return { ok: true, url }; // blocked to bots, or a PDF
-  const depth = (u) => new URL(u).pathname.split('/').filter((s) => s && !/^(es|en|ru)$/.test(s)).length;
+  const depth = (u) => new URL(u).pathname.split('/').filter((s) => s && !/^(es|en|ru|pt)$/.test(s)).length;
   if (res.url && url === item.url && depth(item.url) > 1 && depth(res.url) === 0) return { ok: false, note: 'redirects to the home page' };
   const body = plain((await res.text()).slice(0, 2_000_000).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '), Infinity);
   return { ok: true, url, body };
@@ -144,10 +164,10 @@ export const mentions = (body, item) => {
   return !wanted.length || wanted.some((w) => body.includes(w));
 };
 
-/** Feed links are trusted as they are: the site blocks automated visits. */
+/** Links from trusted sources are kept as they are: the feed's site blocks automated visits. */
 export async function dropBadLinks(items, log, fetcher = get) {
   const verdicts = await mapLimit(items, 8, async (item) => {
-    if (item.source === 'feed') return true;
+    if (TRUSTED.has(item.source)) return true;
     if (!item.url) { log(`  dropped "${item.title}": no link`); return false; }
     const r = await checkLink(item, fetcher);
     if (r.ok && r.body && r.body.length > 600 && !mentions(r.body, item)) { r.ok = false; r.note = 'page does not mention it'; }
@@ -158,13 +178,14 @@ export async function dropBadLinks(items, log, fetcher = get) {
   return items.filter((_, i) => verdicts[i]);
 }
 
-/** Keep each day readable. Feed events always stay; the rest are ranked by how well they suit the children. */
+/** Keep each day readable. Trusted events always stay; Madrid with Kids picks come next, then the rest by how well they suit the children. */
 export function capPerDay(items, dates, log) {
   const keep = new Set();
   for (const date of dates) {
     const on = items.filter((i) => i.sessions.some((s) => s.date === date));
-    const ranked = [...on].sort((a, b) => (b.source === 'feed') - (a.source === 'feed') || b.fit - a.fit);
-    const cap = Math.max(MAX_EVENTS_PER_DAY, on.filter((i) => i.source === 'feed').length);
+    const rank = (i) => (TRUSTED.has(i.source) ? 2 : i.source === 'roundup' ? 1 : 0);
+    const ranked = [...on].sort((a, b) => rank(b) - rank(a) || b.fit - a.fit);
+    const cap = Math.max(MAX_EVENTS_PER_DAY, on.filter((i) => TRUSTED.has(i.source)).length);
     ranked.slice(cap).forEach((i) => { i.sessions = i.sessions.filter((s) => s.date !== date); });
     if (ranked.length > cap) log(`  ${date}: kept ${cap} of ${ranked.length} events`);
     ranked.slice(0, cap).forEach((i) => keep.add(i));

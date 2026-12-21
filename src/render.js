@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { FEED_URL, GUIDE_PAGES, LANGS, LISTING_PAGES, SCHOOL_CALENDAR_URL, SITE_NAME, TIMEZONE } from './config.js';
+import { FEED_URL, GUIDE_PAGES, KIDS_GUIDE, LANGS, LISTING_PAGES, SCHOOL_CALENDAR_URL, SITE_NAME, TIMEZONE } from './config.js';
 import { HERO_WIDTHS } from './hero.js';
 import { LANG_NAME, LOCALE, UI } from './i18n.js';
 import { ICONS } from './icons.js';
@@ -31,7 +31,7 @@ function forecast(day, lang) {
 ${w ? `${ICONS[w.condition]}
 <span class="temps"><span class="high"><span class="vh">${t.high} </span>${num.format(w.high)}°</span> <span class="low"><span class="vh">${t.low} </span>${num.format(w.low)}°</span></span>
 <span class="sky-name">${t.sky[w.condition]}</span>
-<span class="wet">${num.format(w.mm)} ${lang === 'ru' ? 'мм' : 'mm'}${w.chance == null ? '' : ` · ${w.chance}${lang === 'en' ? '' : ' '}%`}<span class="vh"> ${t.rain}</span></span>` : `<span class="sky-name">${t.noForecast}</span>`}
+<span class="wet">${num.format(w.mm)} ${lang === 'ru' ? 'мм' : 'mm'}${w.chance == null ? '' : ` · ${new Intl.NumberFormat(LOCALE[lang], { style: 'percent' }).format(w.chance / 100)}`}<span class="vh"> ${t.rain}</span></span>` : `<span class="sky-name">${t.noForecast}</span>`}
 </a></li>`;
 }
 
@@ -117,7 +117,7 @@ function footer(e, lang) {
   const credit = hero.kind === 'photo'
     ? `${t.photo}: <a href="${esc(hero.credit.url)}">${esc(hero.credit.author)}</a>, <a href="${esc(hero.credit.licenseUrl)}">${esc(hero.credit.license)}</a> (${t.cropped})`
     : t.generated;
-  const sources = [FEED_URL, ...LISTING_PAGES.slice(0, 1), LISTING_PAGES[2], ...GUIDE_PAGES, SCHOOL_CALENDAR_URL];
+  const sources = [FEED_URL, KIDS_GUIDE, ...LISTING_PAGES.slice(0, 1), LISTING_PAGES[2], ...GUIDE_PAGES, SCHOOL_CALENDAR_URL];
   const updated = new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: TIMEZONE }).format(new Date(e.generatedAt));
   return `<div data-l="${lang}" lang="${lang}">
 <p>${t.prices}</p>
@@ -154,7 +154,7 @@ export function renderSite(e, { css, js }) {
 <header>
 <p class="mark">${SITE_NAME}</p>
 <div class="langs" role="group" aria-label="Idioma, Language, Язык">
-${LANGS.map((l) => `<button type="button" data-set="${l}" lang="${l}" aria-pressed="${l === 'es'}">${LANG_NAME[l]}</button>`).join('\n')}
+${LANGS.map((l) => `<button type="button" data-set="${l}" lang="${l}" aria-pressed="${l === 'es'}"><span class="lang-name">${LANG_NAME[l]}</span><span class="lang-code" aria-hidden="true">${l.toUpperCase()}</span></button>`).join('\n')}
 </div>
 </header>
 <figure class="hero">

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { capPerDay, checkLink, dedupe, mentions, normalize } from '../src/assemble.js';
+import { capPerDay, checkLink, dedupe, mentions, mergeGuide, normalize } from '../src/assemble.js';
 import { dayOff, daysOff, findCalendarFiles, validCalendar } from '../src/calendar.js';
 import { editionWindow, madridToday, madridToUtc } from '../src/dates.js';
 import { parseFeed, parseSpanishDates } from '../src/feed.js';
 import { parseJson } from '../src/gemini.js';
 import { fold, ics } from '../src/ics.js';
+import { parseGuideEvents } from '../src/kidsguide.js';
 import { condition, headlineCondition } from '../src/weather.js';
 
 const cal = JSON.parse(readFileSync(new URL('../data/school-calendar.json', import.meta.url)));
@@ -100,10 +101,27 @@ test('duplicates merge and fill gaps; different events at one venue stay apart',
   assert.equal(out[0].sessions[0].start, '12:00');
   assert.equal(out[0].price.kind, 'free');
 });
-test('the daily cap never drops feed events', () => {
-  const feed = Array.from({ length: 20 }, (_, i) => ev(`f${i}`, '', { source: 'feed', fit: 1 }));
-  const out = capPerDay([...feed, ev('other', '', { source: 'kids', fit: 5 })], ['2026-12-19'], () => {});
-  assert.equal(out.length, 20);
+test('the daily cap never drops feed or Madrid with Kids events, and weekly picks come before other finds', () => {
+  const feed = Array.from({ length: 10 }, (_, i) => ev(`f${i}`, '', { source: i % 2 ? 'feed' : 'guide', fit: 1 }));
+  const out = capPerDay([...feed, ev('pick', '', { source: 'roundup', fit: 2 }), ev('other', '', { source: 'kids', fit: 5 })], ['2026-12-19'], () => {});
+  assert.equal(out.length, 12);
+  const many = Array.from({ length: 20 }, (_, i) => ev(`k${i}`, '', { source: 'kids', fit: 5 }));
+  const titles = capPerDay([...feed, ...many, ev('pick', '', { source: 'roundup', fit: 2 })], ['2026-12-19'], () => {}).map((i) => i.title);
+  assert.ok(titles.includes('pick') && titles.length === 18);
+});
+test('Madrid with Kids: occurrences grouped into shows, other days ignored, prices per family', () => {
+  const api = JSON.parse(readFileSync(new URL('../fixtures/madridwithkids.json', import.meta.url))).events;
+  const shows = parseGuideEvents(api, ['2026-12-19', '2026-12-20', '2026-12-23']);
+  const nut = shows.find((s) => s.title === 'El Cascanueces');
+  assert.deepEqual(nut.sessions.map((s) => `${s.date} ${s.start}-${s.end}`), ['2026-12-19 12:00-13:50', '2026-12-19 17:00-18:40', '2026-12-20 12:00-13:50']);
+  assert.deepEqual(nut.ticket, { min: 15, max: 15 });
+  const belenes = shows.find((s) => s.title === 'Belenes de la Comunidad');
+  assert.deepEqual([belenes.ticket, belenes.sessions.length, belenes.sessions[0].start, belenes.description], [{ free: true }, 3, null, 'Nativity scenes & more.']);
+  assert.ok(!shows.some((s) => s.title === 'Old event'));
+  assert.throws(() => parseGuideEvents(undefined, []), /unexpected/);
+  const [merged] = mergeGuide([nut], null, ['2026-12-19']);
+  assert.deepEqual([merged.price, merged.venue, merged.source, merged.fit], [{ kind: 'paid', min: 60, max: 60 }, 'Real Teatro de Retiro', 'guide', 4]);
+  assert.match(merged.summary, /^A true Christmas classic/);
 });
 test('link checks', async () => {
   const page = (status, body, url = 'https://x.es/a/b') => async () => ({ status, ok: status < 300, url, headers: new Headers({ 'content-type': 'text/html' }), text: async () => body });

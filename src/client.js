@@ -1,5 +1,5 @@
 (() => {
-  const langs = ['es', 'en', 'ru'];
+  const langs = ['es', 'en', 'ru', 'pt'];
   const root = document.documentElement;
   const read = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
   const write = (l) => { try { localStorage.setItem('lang', l); } catch { /* private mode: lasts for this visit */ } };
@@ -17,7 +17,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     apply(lang);
     // A shared link to a day works whichever language the reader uses.
-    const place = () => location.hash.match(/^#(?:es|en|ru)-(.+)$/)?.[1];
+    const place = () => location.hash.match(/^#(?:es|en|ru|pt)-(.+)$/)?.[1];
     if (place()) location.replace(`#${lang}-${place()}`);
     document.querySelector('.langs').addEventListener('click', (e) => {
       const button = e.target.closest('[data-set]');

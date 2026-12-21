@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "sample": true,
  "window": [
   "2026-12-17",
@@ -38,7 +38,8 @@
    "holiday": {
     "es": "Vacaciones de Navidad",
     "en": "Christmas holidays",
-    "ru": "Рождественские каникулы"
+    "ru": "Рождественские каникулы",
+    "pt": "Férias de Natal"
    },
    "weather": {
     "high": 13,
@@ -50,6 +51,215 @@
   }
  ],
  "events": [
+  {
+   "source": "guide",
+   "timed": true,
+   "title": "El Cascanueces",
+   "url": "https://madridwithkids.com/event/cascanueces/2026-12-19/1/",
+   "summary": "Tchaikovsky’s Christmas classic, danced by young performers from the África Guzmán ballet school.",
+   "venue": "Real Teatro de Retiro",
+   "address": "Pl. de Daoíz y Velarde, 4, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": "12:00",
+     "end": "13:50"
+    },
+    {
+     "date": "2026-12-19",
+     "start": "17:00",
+     "end": "18:40"
+    },
+    {
+     "date": "2026-12-20",
+     "start": "12:00",
+     "end": "13:50"
+    },
+    {
+     "date": "2026-12-20",
+     "start": "17:00",
+     "end": "18:40"
+    },
+    {
+     "date": "2026-12-23",
+     "start": "18:00",
+     "end": "19:40"
+    }
+   ],
+   "price": {
+    "kind": "paid",
+    "min": 60,
+    "max": 60
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "El Cascanueces",
+     "summary": "El clásico de Chaikovski bailado por jóvenes de la escuela de ballet África Guzmán.",
+     "travel": ""
+    },
+    "en": {
+     "title": "The Nutcracker",
+     "summary": "Tchaikovsky’s Christmas classic, danced by young performers from the África Guzmán ballet school.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Щелкунчик",
+     "summary": "Рождественская классика Чайковского в исполнении юных артистов балетной школы Африки Гусман.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "O Quebra-Nozes",
+     "summary": "O clássico de Natal de Tchaikovsky, dançado por jovens da escola de ballet África Guzmán.",
+     "travel": ""
+    }
+   }
+  },
+  {
+   "source": "guide",
+   "timed": true,
+   "title": "El traje nuevo del emperador",
+   "url": "https://madridwithkids.com/event/el-traje-nuevo-del-emperador/2026-12-19/",
+   "summary": "Andersen’s tale as a funny puppet show by Zaguán Teatro.",
+   "venue": "Teatro de Títeres de El Retiro",
+   "address": "Parque de El Retiro, Avda de Méjico, S/N, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": "12:30",
+     "end": "13:20"
+    },
+    {
+     "date": "2026-12-20",
+     "start": "12:30",
+     "end": "13:20"
+    }
+   ],
+   "price": {
+    "kind": "unknown"
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "El traje nuevo del emperador",
+     "summary": "El cuento de Andersen convertido en una divertida función de títeres de Zaguán Teatro.",
+     "travel": ""
+    },
+    "en": {
+     "title": "The Emperor’s New Clothes",
+     "summary": "Andersen’s tale as a funny puppet show by Zaguán Teatro.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Новое платье короля",
+     "summary": "Сказка Андерсена в виде весёлого кукольного спектакля театра Zaguán.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "O rei vai nu",
+     "summary": "O conto de Andersen num divertido espetáculo de marionetas da Zaguán Teatro.",
+     "travel": ""
+    }
+   }
+  },
+  {
+   "source": "guide",
+   "timed": true,
+   "title": "Un trocito de luna",
+   "url": "https://madridwithkids.com/event/un-trocito-de-luna/2026-12-19/",
+   "summary": "A stage fable about animals who work together to taste the moon.",
+   "venue": "Sala Tarambana",
+   "address": "C. Dolores Armengot, 31, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-19",
+     "start": "17:30",
+     "end": "18:15"
+    },
+    {
+     "date": "2026-12-20",
+     "start": "12:30",
+     "end": "13:15"
+    }
+   ],
+   "price": {
+    "kind": "paid",
+    "min": 36,
+    "max": 36
+   },
+   "fit": 5,
+   "text": {
+    "es": {
+     "title": "Un trocito de luna",
+     "summary": "Fábula teatral sobre unos animales que, juntos, consiguen probar la luna.",
+     "travel": ""
+    },
+    "en": {
+     "title": "A little piece of the moon",
+     "summary": "A stage fable about animals who work together to taste the moon.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Кусочек луны",
+     "summary": "Театральная басня о зверях, которые вместе добираются до луны.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Um bocadinho de lua",
+     "summary": "Uma fábula em palco sobre animais que, juntos, conseguem provar a lua.",
+     "travel": ""
+    }
+   }
+  },
+  {
+   "source": "guide",
+   "timed": true,
+   "title": "Operación Papá Noel",
+   "url": "https://madridwithkids.com/event/operacion-papa-noel/2026-12-20/",
+   "summary": "An animated film about a boy who asks for Santa himself as a present, with short films.",
+   "venue": "CaixaForum",
+   "address": "Paseo del Prado, 36, Madrid",
+   "sessions": [
+    {
+     "date": "2026-12-20",
+     "start": "11:30",
+     "end": "12:30"
+    },
+    {
+     "date": "2026-12-23",
+     "start": "11:30",
+     "end": "12:30"
+    }
+   ],
+   "price": {
+    "kind": "paid",
+    "min": 20,
+    "max": 20
+   },
+   "fit": 4,
+   "text": {
+    "es": {
+     "title": "Operación Papá Noel",
+     "summary": "Película de animación sobre un niño que pide a Papá Noel como regalo, con cortos.",
+     "travel": ""
+    },
+    "en": {
+     "title": "Operation Santa Claus",
+     "summary": "An animated film about a boy who asks for Santa himself as a present, with short films.",
+     "travel": ""
+    },
+    "ru": {
+     "title": "Операция «Санта-Клаус»",
+     "summary": "Мультфильм о мальчике, который просит в подарок самого Санта-Клауса, и короткометражки.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Operação Pai Natal",
+     "summary": "Filme de animação sobre um menino que pede o próprio Pai Natal como presente, com curtas.",
+     "travel": ""
+    }
+   }
+  },
   {
    "source": "feed",
    "title": "Escuela de pequeños artesanos navideños",
@@ -82,6 +292,11 @@
     "ru": {
      "title": "Школа маленьких рождественских мастеров",
      "summary": "Мастерская, где дети своими руками делают рождественские поделки.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Escola de pequenos artesãos de Natal",
+     "summary": "Oficina em que as crianças fazem os seus próprios trabalhos manuais de Natal.",
      "travel": ""
     }
    },
@@ -120,6 +335,11 @@
      "title": "Хоровая музыка: Iris de Coslada",
      "summary": "Рождественский концерт хора Iris de Coslada в рамках хоровой программы Чамбери.",
      "travel": ""
+    },
+    "pt": {
+     "title": "Música coral: Iris de Coslada",
+     "summary": "Concerto de Natal do coro Iris de Coslada, integrado no ciclo coral de Chamberí.",
+     "travel": ""
     }
    },
    "id": "i2"
@@ -156,6 +376,11 @@
     "ru": {
      "title": "Поездка «Мультиприключение»",
      "summary": "Выезд с приключенческими занятиями, организованный районом Чамбери.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Saída multiaventura",
+     "summary": "Excursão com atividades de aventura organizada pelo distrito de Chamberí.",
      "travel": ""
     }
    },
@@ -204,6 +429,11 @@
      "title": "Рождественские вертепы",
      "summary": "Выставка рождественских вертепов в культурном центре Галилео, открыта до Дня волхвов.",
      "travel": ""
+    },
+    "pt": {
+     "title": "Presépios",
+     "summary": "Exposição de presépios no Centro Cultural Galileo, aberta até depois do Dia de Reis.",
+     "travel": ""
     }
    },
    "id": "i4"
@@ -250,6 +480,11 @@
     "ru": {
      "title": "25 дней, 25 историй",
      "summary": "Адвент-календарь в библиотеке: по одной истории на каждый день декабря.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "25 dias, 25 histórias por descobrir",
+     "summary": "Calendário do Advento na biblioteca: uma história para cada dia de dezembro.",
      "travel": ""
     }
    },
@@ -298,6 +533,11 @@
      "title": "25 лет музею Сан-Исидро",
      "summary": "Юбилейная выставка в музее, посвящённом истокам Мадрида.",
      "travel": ""
+    },
+    "pt": {
+     "title": "25 anos do Museu de San Isidro",
+     "summary": "Exposição de aniversário no museu dedicado às origens de Madrid.",
+     "travel": ""
     }
    },
    "id": "i6"
@@ -339,6 +579,11 @@
     "ru": {
      "title": "Смена караула у Королевского дворца",
      "summary": "Пешие и конные часовые сменяются каждые 30 минут под флейту и барабан.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Render da guarda no Palácio Real",
+     "summary": "Sentinelas a pé e a cavalo rendem-se a cada 30 minutos ao som de pífaro e tambor.",
      "travel": ""
     }
    },
@@ -387,6 +632,11 @@
      "title": "Ярмарка ремёсел",
      "summary": "130 прилавков с керамикой, игрушками, стеклом и гравюрами между Колон и Сибелес.",
      "travel": ""
+    },
+    "pt": {
+     "title": "Feira de Artesanato de Madrid",
+     "summary": "Cento e trinta bancas de ceramistas, fabricantes de brinquedos, vidreiros e gravadores entre Colón e Cibeles.",
+     "travel": ""
     }
    },
    "id": "i8"
@@ -433,6 +683,11 @@
     "ru": {
      "title": "Кортиландия",
      "summary": "Одиннадцатиминутное представление: 30 движущихся персонажей на снежном курорте.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Cortylandia",
+     "summary": "Espetáculo de 11 minutos com 30 personagens animadas numa estância de esqui nevada.",
      "travel": ""
     }
    },
@@ -481,6 +736,11 @@
      "title": "Рождество в цирке Прайс: Raluy Legacy",
      "summary": "Акробатика, жонглирование и клоунада одной из старейших цирковых семей Испании.",
      "travel": ""
+    },
+    "pt": {
+     "title": "Circo Price no Natal: Raluy Legacy",
+     "summary": "Acrobacias, malabarismo e humor com uma das famílias de circo mais antigas de Espanha.",
+     "travel": ""
     }
    },
    "id": "i10"
@@ -527,6 +787,11 @@
     "ru": {
      "title": "Рождественская иллюминация",
      "summary": "Более 250 украшенных улиц и площадей, часть узоров придумали школьники.",
+     "travel": ""
+    },
+    "pt": {
+     "title": "Luzes de Natal",
+     "summary": "Mais de 250 ruas e praças iluminadas, algumas com desenhos feitos por alunos do primeiro ciclo.",
      "travel": ""
     }
    },
@@ -575,6 +840,11 @@
      "title": "Фрейдистская вселенная Дали",
      "summary": "Семь разделов о том, как тексты Фрейда повлияли на живопись Дали.",
      "travel": ""
+    },
+    "pt": {
+     "title": "O universo freudiano de Dalí",
+     "summary": "Sete salas sobre a marca de Freud na pintura de Dalí.",
+     "travel": ""
     }
    },
    "id": "i12"
@@ -608,6 +878,11 @@
      "title": "Прогулка по долине Фуэнфрия",
      "summary": "Тропы в сосновом лесу гор Гвадаррама, есть ровные участки для малышей.",
      "travel": "Cercanías C-8 до Cercedilla, затем автобус или пешком"
+    },
+    "pt": {
+     "title": "Passeio pelo vale da Fuenfría",
+     "summary": "Trilhos entre pinheiros na serra de Guadarrama, com troços planos para pernas curtas.",
+     "travel": "Cercanías C-8 até Cercedilla e depois autocarro ou a pé até ao vale"
     }
    },
    "minutes": 80,
@@ -641,6 +916,11 @@
      "title": "Сан-Лоренсо-де-Эль-Эскориал",
      "summary": "Монастырь, сады и старый город у подножия горы Абантос.",
      "travel": "Cercanías C-3 до El Escorial, затем пешком в гору или на автобусе"
+    },
+    "pt": {
+     "title": "San Lorenzo de El Escorial",
+     "summary": "Mosteiro, jardins e um centro histórico para passear no sopé do monte Abantos.",
+     "travel": "Cercanías C-3 até El Escorial e depois a pé, a subir, ou autocarro urbano"
     }
    },
    "minutes": 75,
@@ -674,6 +954,11 @@
      "title": "Алькала-де-Энарес",
      "summary": "Улицы с аркадами, аисты на крышах и дом, где родился Сервантес.",
      "travel": "Cercanías C-2 или C-7 до Alcalá de Henares, затем 10 минут пешком"
+    },
+    "pt": {
+     "title": "Alcalá de Henares",
+     "summary": "Ruas com arcadas, cegonhas nos telhados e a casa onde nasceu Cervantes.",
+     "travel": "Cercanías C-2 ou C-7 até Alcalá de Henares e 10 minutos a pé"
     }
    },
    "minutes": 60,
@@ -707,6 +992,11 @@
      "title": "Дворец и сады Аранхуэса",
      "summary": "Ровные аллеи вдоль Тахо, фонтаны и много места, чтобы побегать.",
      "travel": "Cercanías C-3 до Aranjuez, затем 15 минут пешком"
+    },
+    "pt": {
+     "title": "Palácio e jardins de Aranjuez",
+     "summary": "Avenidas planas junto ao Tejo, fontes e muito espaço para correr.",
+     "travel": "Cercanías C-3 até Aranjuez e 15 minutos a pé"
     }
    },
    "minutes": 70,
@@ -740,6 +1030,11 @@
      "title": "Каса-де-Кампо",
      "summary": "Самый большой парк Мадрида: озеро, сосны и широкие дорожки для самокатов.",
      "travel": "Метро, линия 10 до Lago"
+    },
+    "pt": {
+     "title": "Casa de Campo",
+     "summary": "O maior parque de Madrid: lago, pinhais e caminhos largos para andar de trotinete.",
+     "travel": "Metro linha 10 até Lago"
     }
    },
    "minutes": 35,
@@ -775,6 +1070,11 @@
      "title": "Сеговия",
      "summary": "Римский акведук, сказочный замок и жареный поросёнок на обед.",
      "travel": "AVE или Avant из Chamartín до Segovia Guiomar, затем городской автобус"
+    },
+    "pt": {
+     "title": "Segóvia",
+     "summary": "O aqueduto romano, um alcázar de conto de fadas e leitão assado ao almoço.",
+     "travel": "AVE ou Avant de Chamartín até Segovia Guiomar e autocarro urbano até ao aqueduto"
     }
    },
    "minutes": 75,
@@ -808,6 +1108,11 @@
      "title": "Толедо",
      "summary": "Крепостные стены, мосты через Тахо и марципан в рождественские недели.",
      "travel": "Avant из Atocha до Toledo, затем автобус или эскалаторы в старый город"
+    },
+    "pt": {
+     "title": "Toledo",
+     "summary": "Muralhas, pontes sobre o Tejo e maçapão nas semanas do Natal.",
+     "travel": "Avant de Atocha até Toledo e autocarro ou escadas rolantes até ao centro histórico"
     }
    },
    "minutes": 80,
@@ -841,6 +1146,11 @@
      "title": "Куэнка",
      "summary": "Дома, нависшие над ущельем, и пешеходный мост с захватывающим видом.",
      "travel": "AVE из Atocha или Chamartín до Cuenca Fernando Zóbel, затем автобус"
+    },
+    "pt": {
+     "title": "Cuenca",
+     "summary": "Casas suspensas sobre o desfiladeiro e uma ponte pedonal com vistas de cortar a respiração.",
+     "travel": "AVE de Atocha ou Chamartín até Cuenca Fernando Zóbel e autocarro urbano"
     }
    },
    "minutes": 110,
@@ -874,6 +1184,11 @@
      "title": "Авила",
      "summary": "Прогулка по средневековой крепостной стене и сладости «йемас» в дорогу.",
      "travel": "Media Distancia из Chamartín до Ávila, затем 15 минут пешком"
+    },
+    "pt": {
+     "title": "Ávila",
+     "summary": "Um passeio pelo alto da muralha medieval e gemas doces para o caminho.",
+     "travel": "Media Distancia de Chamartín até Ávila e 15 minutos a pé"
     }
    },
    "minutes": 120,
@@ -907,6 +1222,11 @@
      "title": "Вальядолид",
      "summary": "Иллюминация на главной площади, павлины в парке Campo Grande и тапас.",
      "travel": "AVE или Avant из Chamartín до Valladolid-Campo Grande, затем 10 минут пешком"
+    },
+    "pt": {
+     "title": "Valladolid",
+     "summary": "Plaza Mayor iluminada, pavões no Campo Grande e tapas.",
+     "travel": "AVE ou Avant de Chamartín até Valladolid-Campo Grande e 10 minutos a pé"
     }
    },
    "minutes": 90,

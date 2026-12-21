@@ -1,27 +1,27 @@
 import { readFile } from 'node:fs/promises';
 import { parse } from 'node-html-parser';
-import { SCHOOL_CALENDAR_URL } from './config.js';
+import { LANGS, SCHOOL_CALENDAR_URL } from './config.js';
 import { isDate, weekday } from './dates.js';
 import { getText } from './net.js';
 
 // Fixed public holidays in Madrid: the safety net for any year, and the source
 // of the two city holidays, which the regional school calendar leaves out.
 const FIXED = {
-  '01-01': ['Año Nuevo', 'New Year’s Day', 'Новый год'],
-  '01-06': ['Día de Reyes', 'Three Kings’ Day', 'День волхвов'],
-  '05-01': ['Día del Trabajo', 'Labour Day', 'День труда'],
-  '05-02': ['Fiesta de la Comunidad', 'Community of Madrid Day', 'День региона Мадрид'],
-  '05-15': ['San Isidro', 'San Isidro', 'День святого Исидора'],
-  '08-15': ['La Asunción', 'Assumption Day', 'Успение Богородицы'],
-  '10-12': ['Fiesta Nacional', 'National Day', 'Национальный день Испании'],
-  '11-01': ['Todos los Santos', 'All Saints’ Day', 'День всех святых'],
-  '11-09': ['La Almudena', 'La Almudena', 'День Альмудены'],
-  '12-06': ['Día de la Constitución', 'Constitution Day', 'День конституции'],
-  '12-08': ['La Inmaculada', 'Immaculate Conception', 'Непорочное зачатие'],
-  '12-25': ['Navidad', 'Christmas Day', 'Рождество'],
+  '01-01': ['Año Nuevo', 'New Year’s Day', 'Новый год', 'Ano Novo'],
+  '01-06': ['Día de Reyes', 'Three Kings’ Day', 'День волхвов', 'Dia de Reis'],
+  '05-01': ['Día del Trabajo', 'Labour Day', 'День труда', 'Dia do Trabalhador'],
+  '05-02': ['Fiesta de la Comunidad', 'Community of Madrid Day', 'День региона Мадрид', 'Dia da Comunidade de Madrid'],
+  '05-15': ['San Isidro', 'San Isidro', 'День святого Исидора', 'Santo Isidro'],
+  '08-15': ['La Asunción', 'Assumption Day', 'Успение Богородицы', 'Assunção de Nossa Senhora'],
+  '10-12': ['Fiesta Nacional', 'National Day', 'Национальный день Испании', 'Dia Nacional de Espanha'],
+  '11-01': ['Todos los Santos', 'All Saints’ Day', 'День всех святых', 'Dia de Todos os Santos'],
+  '11-09': ['La Almudena', 'La Almudena', 'День Альмудены', 'Nossa Senhora de Almudena'],
+  '12-06': ['Día de la Constitución', 'Constitution Day', 'День конституции', 'Dia da Constituição'],
+  '12-08': ['La Inmaculada', 'Immaculate Conception', 'Непорочное зачатие', 'Imaculada Conceição'],
+  '12-25': ['Navidad', 'Christmas Day', 'Рождество', 'Natal'],
 };
-const SUMMER = { es: 'Vacaciones de verano', en: 'Summer holidays', ru: 'Летние каникулы' };
-const names = ([es, en, ru]) => ({ es, en, ru });
+const SUMMER = { es: 'Vacaciones de verano', en: 'Summer holidays', ru: 'Летние каникулы', pt: 'Férias de verão' };
+const names = ([es, en, ru, pt]) => ({ es, en, ru, pt });
 
 /** Links to the calendar summary and the legal order on the official page. */
 export function findCalendarFiles(html) {
@@ -38,13 +38,13 @@ export function validCalendar(c) {
   const year = Number(c.firstDay.slice(0, 4));
   if (c.firstDay.slice(5, 7) !== '09' || c.lastDay < `${year + 1}-06-01` || c.lastDay > `${year + 1}-07-31`) return false;
   const span = (r) => (Date.parse(r.end) - Date.parse(r.start)) / 864e5;
-  if (!c.ranges.every((r) => isDate(r.start) && isDate(r.end) && r.name?.es && r.name?.en && r.name?.ru &&
+  if (!c.ranges.every((r) => isDate(r.start) && isDate(r.end) && LANGS.every((l) => r.name?.[l]) &&
     r.start >= c.firstDay && r.end <= c.lastDay && span(r) >= 0 && span(r) <= 24)) return false;
   const covers = (d) => c.ranges.some((r) => r.start <= d && d <= r.end);
   return covers(`${year}-12-25`) && covers(`${year + 1}-01-01`) && c.ranges.length >= 4;
 }
 
-/** Why there is no school on this date: a {es,en,ru} name, '' for a plain weekend, or null for a school day. */
+/** Why there is no school on this date: a name in each language, '' for a plain weekend, or null for a school day. */
 export function dayOff(date, calendars) {
   const inCourse = calendars.find((c) => date >= c.firstDay && date <= c.lastDay);
   const range = inCourse?.ranges.find((r) => r.start <= date && date <= r.end);

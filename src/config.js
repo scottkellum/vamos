@@ -2,7 +2,7 @@
 
 export const SITE_NAME = 'Vamos';
 export const TIMEZONE = 'Europe/Madrid';
-export const LANGS = ['es', 'en', 'ru'];
+export const LANGS = ['es', 'en', 'ru', 'pt'];
 
 /** Tried in order: if a model is retired or overloaded, the next one takes over. */
 export const TEXT_MODELS = (process.env.GEMINI_MODELS || 'gemini-4-hydrogen,gemini-3.8-flash')
@@ -20,6 +20,8 @@ export const HOUSEHOLD =
 export const COORDS = { latitude: 40.434, longitude: -3.704 };
 
 export const FEED_URL = 'https://madrid-events-calendar-rss.netlify.app/';
+/** A family events guide; its calendar and weekly roundup are read first. */
+export const KIDS_GUIDE = 'https://madridwithkids.com/';
 export const SCHOOL_CALENDAR_URL = 'https://www.comunidad.madrid/educacion/calendario-escolar';
 
 /** Pages we download ourselves and hand to Gemini as compact text. */

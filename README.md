@@ -1,6 +1,6 @@
 # Vamos
 
-A one-page family weekend guide to Madrid in Spanish, English and Russian. It rebuilds itself every Wednesday at 02:00 UTC, using the Gemini API for research, translation and the hero image.
+A one-page family weekend guide to Madrid in Spanish, English, Russian and Portuguese. It rebuilds itself every Wednesday at 02:00 UTC, using the Gemini API for research, translation and the hero image.
 
 ## Put it online
 
@@ -23,7 +23,9 @@ The first deploy fails with a clear message if it runs before the key is added. 
 | Days off, Thursday to Wednesday | Code, from the official school calendar in `data/school-calendar.json`. When the Comunidad publishes a new PDF, Gemini reads it and the result must pass sanity checks. |
 | Forecast | Open-Meteo (no key needed) |
 | City events feed | Parsed by code, so titles, dates and links are exact. Gemini adds descriptions and missing times. |
-| Other events, day trips, getaways | Six narrow Gemini requests in parallel |
+| [Madrid with Kids](https://madridwithkids.com/) calendar | Read by code from the site's public events API, so titles, times, venues and links are exact. Gemini adds a description and the family price. These events, like the feed's, always make the page. |
+| Madrid with Kids weekly roundup | Gemini picks out what's on during the edition's days and checks each plan's own page. These picks rank ahead of other search results. |
+| Other events, day trips, getaways | Six more narrow Gemini requests in parallel |
 | Checks | Code: wrong dates, duplicates, dead links, and pages that don't mention the event are dropped |
 | Translation | Gemini, once, on the final list |
 | Hero image | Gemini, from the forecast. If that fails, a Wikimedia Commons photo of Madrid in similar weather. |

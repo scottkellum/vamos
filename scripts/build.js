@@ -1,19 +1,20 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { capPerDay, capTrips, dedupe, dropBadLinks, mergeFeed, normalize } from '../src/assemble.js';
+import { capPerDay, capTrips, dedupe, dropBadLinks, mergeFeed, mergeGuide, normalize } from '../src/assemble.js';
 import { daysOff, loadCalendars } from '../src/calendar.js';
 import { editionWindow, isDate, madridToday } from '../src/dates.js';
 import { fetchFeed } from '../src/feed.js';
 import { Gemini } from '../src/gemini.js';
 import { HERO_WIDTHS, makeHero } from '../src/hero.js';
+import { fetchGuideEvents, fetchGuideRoundup } from '../src/kidsguide.js';
 import { get } from '../src/net.js';
 import { renderSite } from '../src/render.js';
 import { readCalendar, research, translate } from '../src/research.js';
 import { fetchWeather } from '../src/weather.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const EDITION_VERSION = 1;
+const EDITION_VERSION = 2; // 2 added Portuguese, so older editions can't be reused
 const log = (line) => console.log(line);
 
 // Kept between Netlify builds by plugins/keep-edition. Unlike the live site,
@@ -62,18 +63,20 @@ export async function createEdition({ gemini, window, previous, log, fetcher }) 
   const dates = days.map((d) => d.date);
   log(`Days: ${days.map((d) => d.date + (d.holiday ? ` (${d.holiday.en})` : '')).join(', ')}`);
 
-  const [weather, feed] = await Promise.all([
+  const [weather, feed, guide, roundup] = await Promise.all([
     fetchWeather(dates).catch((err) => { log(`WARNING weather: ${err.message}`); return {}; }),
     fetchFeed(dates).catch((err) => { log(`WARNING events feed: ${err.message}`); return []; }),
+    fetchGuideEvents(dates).catch((err) => { log(`WARNING Madrid with Kids calendar: ${err.message}`); return []; }),
+    fetchGuideRoundup(dates).catch((err) => { log(`WARNING Madrid with Kids roundup: ${err.message}`); return null; }),
   ]);
   for (const d of days) d.weather = weather[d.date] ?? null;
-  log(`Feed: ${feed.length} events on these days`);
+  log(`Feed: ${feed.length} events on these days. Madrid with Kids: ${guide.length} events${roundup ? `, roundup "${roundup.title}"` : ', no recent roundup'}`);
 
   const heroJob = makeHero({ gemini, days, log });
   heroJob.catch(() => {}); // reported when awaited below
-  const found = await research({ gemini, days, feed, log });
+  const found = await research({ gemini, days, feed, guide, roundup, log });
 
-  const tasks = ['listings', 'kids', 'music', 'culture'];
+  const tasks = ['roundup', 'listings', 'kids', 'music', 'culture'];
   if (tasks.every((t) => found[t] == null)) throw new Error('every event search failed');
   const items = (source) => (found[source] || []).map((r) => normalize(r, source, dates)).filter((i) => i.title);
   // A dated trip whose dates all fall outside this edition is not an anytime trip.
@@ -88,7 +91,8 @@ export async function createEdition({ gemini, window, previous, log, fetcher }) 
     dropBadLinks(trips('around'), log, fetcher),
     dropBadLinks(trips('getaways'), log, fetcher),
   ]);
-  const events = capPerDay(dedupe([...mergeFeed(feed, found.feed, dates), ...checked]), dates, log);
+  // Earlier lists win when duplicates merge: Madrid with Kids, then the city feed, then the weekly picks and searches.
+  const events = capPerDay(dedupe([...mergeGuide(guide, found.guide, dates), ...mergeFeed(feed, found.feed, dates), ...checked]), dates, log);
 
   // Trips don't expire the way events do, so last week's undated ones can fill a gap.
   const orPrevious = (list, key) => {

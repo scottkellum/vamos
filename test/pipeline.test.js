@@ -28,8 +28,12 @@ function reply(body) {
   const block = () => JSON.parse(prompt.match(/<source>\n([\s\S]*)\n<\/source>/)[1]);
   if (body.response_format.type === 'image') return null;
   if (prompt.startsWith('Write each entry')) {
-    return { items: block().map((i) => ({ id: i.id, ...Object.fromEntries(['es', 'en', 'ru'].map((l) => [l, { title: `${i.title} (${l})`, summary: i.summary, travel: i.travel }])) })) };
+    return { items: block().map((i) => ({ id: i.id, ...Object.fromEntries(['es', 'en', 'ru', 'pt'].map((l) => [l, { title: `${i.title} (${l})`, summary: i.summary, travel: i.travel }])) })) };
   }
+  if (prompt.includes('Madrid with Kids calendar') || prompt.includes('family events guide')) {
+    return { items: block().map((i) => ({ id: i.id, summary: `Guide: ${i.title}`, venue: 'Wrong venue', address: '', sessions: [], price: i.ticket ? { kind: 'paid', min: i.ticket.min * 3, max: i.ticket.max * 4 } : { kind: 'unknown', min: null, max: null }, fit: 5 })) };
+  }
+  if (prompt.includes('weekly picks') || prompt.includes("this week's roundup")) return { items: [item('Copiar', { venue: 'Nave 10 Matadero' })] };
   if (prompt.includes('city council')) return { items: block().map((i) => ({ id: i.id, summary: 'From the feed', venue: 'Somewhere else', address: '', sessions: i.sessions, price: { kind: 'free', min: null, max: null }, fit: 4 })) };
   if (prompt.includes('children\'s events')) return { items: [item('Títeres de la luna'), item('Muerto'), item('Evento antiguo', { sessions: [{ date: '2025-12-20', start: '12:00', end: null }] }), item('<script>alert(1)</script>', { venue: '"><img src=x onerror=alert(1)>' })] };
   if (prompt.includes('official listings')) return { items: [item('TÍTERES DE LA LUNA'), item('Feria de artesanía', { venue: 'Paseo de Recoletos', price: { kind: 'free', min: null, max: null } })] };
@@ -64,11 +68,16 @@ before(async () => {
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 
   const feed = await readFile(new URL('../fixtures/feed.html', import.meta.url), 'utf8');
+  const guide = JSON.parse(await readFile(new URL('../fixtures/madridwithkids.json', import.meta.url), 'utf8'));
   globalThis.fetch = async (input, init) => {
     const url = String(input?.url ?? input);
     if (url.startsWith(baseUrl)) return realFetch(input, init);
     const html = (body, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html' } });
     if (url.includes('madrid-events-calendar-rss')) return html(feed);
+    if (url.includes('madridwithkids.com/wp-json/tribe')) return Response.json(guide);
+    if (url.includes('madridwithkids.com/wp-json/wp/v2/posts')) {
+      return Response.json([{ date: '2026-12-13T12:00:00', link: 'https://madridwithkids.com/things-to-do-december-12-20/', title: { rendered: 'Things to do in Madrid with Kids (December 12 &#8211; 20)' }, content: { rendered: '<p>MY WEEKLY PICK <a href="https://tienda.example.es/copiar/">Copiar</a></p>' } }]);
+    }
     if (url.includes('calendario-escolar')) return html('<a href="https://www.comunidad.madrid/docs/2026-10/calendario-escolar_26-27.pdf?VersionId=TMm19LC9asrZNLdrBtdv_avtVNWH77h8">x</a>');
     if (url.includes('open-meteo')) {
       const time = []; for (let d = 19; d <= 23; d++) time.push(`2026-12-${d}`);
@@ -99,6 +108,15 @@ test('a full edition', async () => {
   assert.ok(!titles.includes('Muerto'), 'dead link dropped');
   assert.ok(!titles.includes('Evento antiguo'), 'wrong year dropped');
   assert.equal(titles.filter((t) => /títeres de la luna/i.test(t)).length, 1, 'duplicate merged');
+  const nutcracker = edition.events.find((e) => e.title === 'El Cascanueces');
+  assert.equal(nutcracker.source, 'guide');
+  assert.equal(nutcracker.venue, 'Real Teatro de Retiro', 'guide facts are not overwritten');
+  assert.deepEqual(nutcracker.sessions.map((s) => s.start), ['12:00', '17:00', '12:00'], 'one show, every performance');
+  assert.deepEqual(nutcracker.price, { kind: 'paid', min: 45, max: 60 });
+  assert.equal(edition.events.find((e) => e.title === 'Belenes de la Comunidad').price.kind, 'free');
+  assert.ok(!titles.includes('Old event'));
+  assert.ok(titles.includes('Copiar'), 'weekly pick kept');
+  assert.match(seen.find((r) => /roundup from Madrid with Kids/.test(r.body.input)).body.input, /tienda\.example\.es\/copiar/);
   const galileo = edition.events.find((e) => e.title.startsWith('Escuela de pequeños'));
   assert.equal(galileo.venue, 'Centro Cultural Galileo (Chamberí)', 'feed facts are not overwritten');
   assert.match(galileo.url, /^https:\/\/www\.madrid\.es\//);
@@ -113,6 +131,7 @@ test('a full edition', async () => {
   const dist = await mkdtemp(join(tmpdir(), 'vamos-'));
   await writeSite(dist, edition, images);
   const html = await readFile(join(dist, 'index.html'), 'utf8');
+  assert.ok(['es', 'en', 'ru', 'pt'].every((l) => html.includes(`data-set="${l}"`)) && html.includes('madridwithkids.com'));
   assert.ok(!html.includes('<script>alert') && !html.includes('<img src=x'), 'model text is escaped');
   const files = new Set(await readdir(join(dist, 'ics')));
   const links = [...html.matchAll(/href="\/ics\/([^"]+)"/g)].map((m) => m[1]);
