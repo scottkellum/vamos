@@ -10,13 +10,17 @@ A one-page family weekend guide to Madrid in Spanish, English, Russian and Portu
 4. Under **Environment variables**, add both of these and mark them as secret:
    - `GEMINI_API_KEY`: the key
    - `BUILD_HOOK_URL`: the hook's URL
-5. Deploy. To test the schedule, open **Functions → weekly-rebuild → Run now**.
+5. Deploy. To test the weekly build, run `curl -X POST -d weekly "$BUILD_HOOK_URL"`: a build started by the hook always researches a new edition. (**Functions → weekly-rebuild → Run now** only builds if the live site shows an out-of-date week, unless you run it between 02:00 and 08:00 UTC.)
 
 The first deploy fails with a clear message if it runs before the key is added. Add the key and deploy again.
 
 ## How the weekly run works
 
-`netlify/functions/weekly-rebuild.mjs` fires on the cron `0 2 * * 3` and calls the build hook. The build (`scripts/build.js`) then does the work, because scheduled functions are limited to 30 seconds.
+`netlify/functions/weekly-rebuild.mjs` runs on Wednesdays at 02:00 UTC (03:00 in Madrid in winter, 04:00 in summer) and calls the build hook. A build started by the hook always fetches new data and asks Gemini for a new edition covering Thursday to the following Wednesday. The build (`scripts/build.js`) does the work, because scheduled functions are limited to 30 seconds.
+
+The function runs again at 08:00 and 14:00 UTC. If the live site still shows last week, because the 02:00 build failed, it starts another build; otherwise it does nothing, so a good week costs one Gemini run. The logic is in `src/schedule.js`.
+
+Scheduled functions run only on the published production deploy. If you lock auto-publishing in Netlify, the weekly build is made but not published.
 
 | Step | Done by |
 | --- | --- |
