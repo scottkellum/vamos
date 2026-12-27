@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { capPerDay, capTrips, dedupe, dropBadLinks, mergeFeed, mergeGuide, normalize } from '../src/assemble.js';
+import { capPerDay, capTrips, dedupe, dropBadLinks, mergeCanwegoo, mergeFeed, mergeGuide, normalize } from '../src/assemble.js';
+import { fetchCanwegoo } from '../src/canwegoo.js';
 import { daysOff, loadCalendars } from '../src/calendar.js';
 import { editionWindow, isDate, madridToday } from '../src/dates.js';
 import { fetchFeed } from '../src/feed.js';
@@ -63,20 +64,21 @@ export async function createEdition({ gemini, window, previous, log, fetcher }) 
   const dates = days.map((d) => d.date);
   log(`Days: ${days.map((d) => d.date + (d.holiday ? ` (${d.holiday.en})` : '')).join(', ')}`);
 
-  const [weather, feed, guide, roundup] = await Promise.all([
+  const [weather, feed, guide, roundup, canwegoo] = await Promise.all([
     fetchWeather(dates).catch((err) => { log(`WARNING weather: ${err.message}`); return {}; }),
     fetchFeed(dates).catch((err) => { log(`WARNING events feed: ${err.message}`); return []; }),
     fetchGuideEvents(dates).catch((err) => { log(`WARNING Madrid with Kids calendar: ${err.message}`); return []; }),
     fetchGuideRoundup(dates).catch((err) => { log(`WARNING Madrid with Kids roundup: ${err.message}`); return null; }),
+    fetchCanwegoo(dates).catch((err) => { log(`WARNING Canwegoo: ${err.message}`); return []; }),
   ]);
   for (const d of days) d.weather = weather[d.date] ?? null;
-  log(`Feed: ${feed.length} events on these days. Madrid with Kids: ${guide.length} events${roundup ? `, roundup "${roundup.title}"` : ', no recent roundup'}`);
+  log(`Feed: ${feed.length} events on these days. Madrid with Kids: ${guide.length} events${roundup ? `, roundup "${roundup.title}"` : ', no recent roundup'}. Canwegoo: ${canwegoo.length} candidates`);
 
   const heroJob = makeHero({ gemini, days, log });
   heroJob.catch(() => {}); // reported when awaited below
-  const found = await research({ gemini, days, feed, guide, roundup, log });
+  const found = await research({ gemini, days, feed, guide, roundup, canwegoo, log });
 
-  const tasks = ['roundup', 'listings', 'kids', 'music', 'culture'];
+  const tasks = ['canwegoo', 'roundup', 'listings', 'kids', 'music', 'culture'];
   if (tasks.every((t) => found[t] == null)) throw new Error('every event search failed');
   const items = (source) => (found[source] || []).map((r) => normalize(r, source, dates)).filter((i) => i.title);
   // A dated trip whose dates all fall outside this edition is not an anytime trip.
@@ -85,14 +87,16 @@ export async function createEdition({ gemini, window, previous, log, fetcher }) 
     if (r?.sessions?.length && !item.sessions.length) { log(`  dropped "${item.title}": not on these dates`); return []; }
     return item.title ? [item] : [];
   });
-  const searched = tasks.flatMap(items).filter((i) => i.sessions.length && i.fit > 1);
+  const searched = tasks.filter((t) => t !== 'canwegoo').flatMap(items).filter((i) => i.sessions.length && i.fit > 1);
   const [checked, around, getaways] = await Promise.all([
     dropBadLinks(searched, log, fetcher),
     dropBadLinks(trips('around'), log, fetcher),
     dropBadLinks(trips('getaways'), log, fetcher),
   ]);
-  // Earlier lists win when duplicates merge: Madrid with Kids, then the city feed, then the weekly picks and searches.
-  const events = capPerDay(dedupe([...mergeGuide(guide, found.guide, dates), ...mergeFeed(feed, found.feed, dates), ...checked]), dates, log);
+  // Earlier lists win when duplicates merge: Madrid with Kids, the city feed, Canwegoo, then the weekly picks and searches.
+  // Canwegoo links are its own plan pages, built from its ids, so they skip the link check.
+  const listed = mergeCanwegoo(canwegoo, found.canwegoo, dates).filter((i) => i.fit > 1);
+  const events = capPerDay(dedupe([...mergeGuide(guide, found.guide, dates), ...mergeFeed(feed, found.feed, dates), ...listed, ...checked]), dates, log);
 
   // Trips don't expire the way events do, so last week's undated ones can fill a gap.
   const orPrevious = (list, key) => {

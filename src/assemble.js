@@ -72,6 +72,26 @@ export function mergeGuide(guide, enriched, dates) {
   });
 }
 
+/**
+ * Canwegoo plans Gemini picked and placed on dates. The listing's name, venue and
+ * link win; sessions must fall within the listing's own run.
+ */
+export function mergeCanwegoo(listings, enriched, dates) {
+  const byId = new Map(listings.map((l) => [l.id, l]));
+  return (enriched || []).flatMap((raw) => {
+    const l = byId.get(raw?.id);
+    if (!l) return [];
+    const e = normalize(raw, 'canwegoo', dates);
+    const on = e.sessions.filter((s) => s.date >= l.from && s.date <= l.to);
+    if (!on.length) return [];
+    return [{
+      source: 'canwegoo', title: l.title, url: webUrl(l.url), summary: e.summary || text(l.description.split(/(?<=\.)\s/)[0], 200),
+      venue: l.venue || e.venue, address: l.address || e.address, sessions: on,
+      price: l.free ? { kind: 'free' } : e.price, fit: e.fit,
+    }];
+  });
+}
+
 /** Feed facts win; Gemini only fills the gaps. */
 export function mergeFeed(feed, enriched, dates) {
   const byId = new Map((enriched || []).map((e) => [e?.id, e]));

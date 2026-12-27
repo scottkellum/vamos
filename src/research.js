@@ -1,5 +1,5 @@
 import { parse } from 'node-html-parser';
-import { GUIDE_PAGES, HOUSEHOLD, KIDS_GUIDE, LANGS, LISTING_PAGES, USE_SEARCH } from './config.js';
+import { CANWEGOO, GUIDE_PAGES, HOUSEHOLD, KIDS_GUIDE, LANGS, LISTING_PAGES, USE_SEARCH } from './config.js';
 import { getText } from './net.js';
 
 // ---------------------------------------------------------------- schemas
@@ -102,7 +102,7 @@ async function loadListings(log) {
 // ---------------------------------------------------------------- tasks
 
 /** Each task is independent and narrow, so one failing or thin search doesn't spoil the rest. */
-export async function research({ gemini, days, feed, guide = [], roundup = null, log }) {
+export async function research({ gemini, days, feed, guide = [], roundup = null, canwegoo = [], log }) {
   const listings = await loadListings(log);
   const when = `Dates to cover, with the forecast:\n${describeDays(days)}\n\nFavour indoor plans on wet or very cold days and outdoor plans on fine ones.`;
   const ask = (label, prompt, opts = {}) => gemini.json({ label, system: SYSTEM, schema: ITEMS, search: true, urls: true, prompt: `${when}\n\n${prompt}`, ...opts });
@@ -121,6 +121,14 @@ Keep the given venue, address and sessions exactly. "ticket" is the price per ti
 
 <source>
 ${JSON.stringify(guide.map(({ id, title, venue, address, description, category, ticket, sessions }) => ({ id, title, venue, address, description, category, ticket, sessions })))}
+</source>`, { schema: FEED, search: false, urls: false }),
+
+    // Canwegoo's listings are confirmed, but each schedule is free text ("sáb y dom 12:00, sin función 26 dic").
+    canwegoo: () => !canwegoo.length ? { items: [] } : ask('Canwegoo listings', `These children's plans come from Canwegoo (${CANWEGOO}), a listings site for families in Madrid, nearest to Chamberí first ("km" is the straight-line distance). Pick the 20 that suit this family best on these dates, mixing kinds of plan.
+For each, return its id, a summary based on its description, and how well it suits the children. Read "schedule" to work out the sessions: only dates in the list above and between "from" and "to", none on dates the schedule rules out, and times exactly as written. Opening hours count as a session. If the schedule doesn't say which days or times, give the dates with start null. Leave out any plan you can't place on at least one of these dates. Keep the given venue and address. Work out the family price from "price"; use "free" when "free" is true.
+
+<source>
+${JSON.stringify(canwegoo.map(({ id, title, category, description, from, to, schedule, venue, address, area, km, ages, duration, price, free, booking, fewLeft }) => ({ id, title, category, description, from, to, schedule, venue, address, area, km, ages, duration, price, free, booking, fewLeft })))}
 </source>`, { schema: FEED, search: false, urls: false }),
 
     roundup: () => !roundup ? { items: [] } : ask('Madrid with Kids weekly picks', `Below is this week's roundup from Madrid with Kids, the family guide this household trusts most. Take every plan in it that is on during these dates, in Madrid or within easy reach by public transport: up to 20. It is written for a whole week, so check each plan's own page for the dates, session times and prices, and leave out anything not on these dates. Copy links exactly as given in square brackets.

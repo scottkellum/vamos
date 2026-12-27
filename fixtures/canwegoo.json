@@ -1,0 +1,300 @@
+{
+ "fecha": "2026-12-13",
+ "ciudad": "madrid",
+ "fichas": [],
+ "eventos": [
+  {
+   "id": "101-dalmatas-the-show-f63f93",
+   "ci": "madrid",
+   "n": "101 Dálmatas, The Show",
+   "c": [
+    "teatro-titeres"
+   ],
+   "d": "Nueva versión musical de 101 Dálmatas con hip-hop y estética de los 90, en la que Cruella es una influencer celosa de unos perros virales.",
+   "ini": "2026-10-18",
+   "fin": "2027-01-31",
+   "dh": "fines de semana; sáb 12:00, dom 17:00 y 19:30 (sin función 20 dic)",
+   "rec": "Gran Teatro CaixaBank Príncipe Pío",
+   "dir": "Cuesta de San Vicente, 44, 28008 Madrid",
+   "dis": "Moncloa-Aravaca (Príncipe Pío)",
+   "mun": "Madrid",
+   "z": "Madrid capital",
+   "e1": 0,
+   "e2": 10,
+   "et": "",
+   "du": "Aprox. 1 h 30 min",
+   "p": "desde 28,50 € (menores de 3 sin asiento gratis)",
+   "g": "no",
+   "url": "https://tickets.oneboxtds.com/laestacion/events/39856?sessionView=LIST",
+   "f": "https://www.esmadrid.com/agenda/101-dalmatas-show-gran-teatro-caixabank-principe-pio",
+   "es": "pocas",
+   "cu": "si",
+   "x": {
+    "r": "entrada",
+    "bb": "Menores de 3 años no pagan si no ocupan asiento",
+    "tr": "Metro Príncipe Pío (L6, L10, R) · Cercanías Príncipe Pío · Bus 3, 25, 33, 39, 41, 46, 62, 75"
+   },
+   "b": {},
+   "la": 40.421151,
+   "lo": -3.714713,
+   "il": "perritos",
+   "pf": {
+    "u": "persona",
+    "fu": 3,
+    "b": 28.5,
+    "d": 1
+   }
+  },
+  {
+   "id": "alicia-en-el-pais-de-las-maravillas-el-musical-la-maquineta-2da5b9",
+   "ci": "madrid",
+   "n": "Alicia en el País de las Maravillas, el musical (La Maquineta)",
+   "c": [
+    "teatro-titeres"
+   ],
+   "d": "Musical familiar en el que Alicia sigue al Conejo Blanco y se enfrenta a la Reina de Corazones.",
+   "ini": "2026-12-19",
+   "fin": "2026-12-19",
+   "dh": "12:00 el 19 dic",
+   "rec": "Teatro Lara (Sala Cándido Lara)",
+   "dir": "C/ Corredera Baja de San Pablo, 15, 28004 Madrid",
+   "dis": "Centro (Malasaña)",
+   "mun": "Madrid",
+   "z": "Madrid capital",
+   "e1": 3,
+   "e2": 10,
+   "et": "Público familiar",
+   "du": "1 h 30 min",
+   "p": "desde 15 €",
+   "g": "no",
+   "url": "https://tickets.oneboxtds.com/entradas.teatrolara/events/28982?hl=es-ES",
+   "f": "https://teatrolara.com/programacion/alicia-en-el-pais-de-las-maravillas",
+   "es": "",
+   "cu": "si",
+   "x": {
+    "r": "entrada",
+    "a": "paga",
+    "bb": "Menores de 2 años gratis si no ocupan butaca",
+    "acs": "no",
+    "acn": "Escaleras a la sala Cándido Lara con salvaescaleras (avisar antes; máx. 150 kg, 80 cm); sin ascensor; entradas PMR por email a info@teatrolara.org",
+    "tr": "Metro Callao (L3, L5), Tribunal (L1, L10) · Bus 1, 2, 3, 44, 46, 74, 75, 133, 146, 147, 148",
+    "ap": "Parkings públicos de pago cercanos (Tudescos, Garaje Luna, Garaje Pizarro)"
+   },
+   "b": {
+    "carrito_entra": "no",
+    "carrito_aparcar": "si",
+    "accesible": "no"
+   },
+   "la": 40.42209,
+   "lo": -3.704433,
+   "il": "musical",
+   "pf": {
+    "u": "persona",
+    "b": 15,
+    "d": 1
+   }
+  },
+  {
+   "id": "campamento-de-navidad-2026-27-ciudad-lineal-san-pascual-1d1cea",
+   "ci": "madrid",
+   "n": "Campamento de Navidad 2026-27 (Ciudad Lineal, San Pascual)",
+   "c": [
+    "campamentos"
+   ],
+   "d": "Campamento navideño del distrito de Ciudad Lineal en el CEIP San Benito, en el barrio de San Pascual, para niños de Infantil y Primaria.",
+   "ini": "2026-12-17",
+   "fin": "2026-12-23",
+   "dh": "23, 28, 29, 30 dic; 4, 5, 7, 8 ene · horario por confirmar en la convocatoria",
+   "rec": "CEIP San Benito",
+   "dir": "C/ Juan Pérez Zúñiga, 36, 28027 Madrid",
+   "dis": "Ciudad Lineal",
+   "mun": "Madrid",
+   "z": "Madrid capital",
+   "e1": 3,
+   "e2": 12,
+   "et": "",
+   "du": "",
+   "p": "",
+   "g": "",
+   "url": "https://jcmadrid.com/inscripciones/",
+   "f": "https://diario.madrid.es/blog/2026/11/01/campamentos-navidad-madrid-2026/",
+   "es": "",
+   "cu": "parcial",
+   "x": {
+    "r": "inscripcion",
+    "rn": "Inscripción online del 10 al 16 nov 2026; sorteo el 17 nov. Plazas para empadronados en Ciudad Lineal con prioridad para el barrio de San Pascual; las vacantes pueden cubrirse con no empadronados. Hasta 3 plazas para necesidades educativas especiales.",
+    "a": "no_entra"
+   },
+   "b": {},
+   "nee": "Reserva hasta 3 plazas para niños con necesidades educativas especiales",
+   "la": 40.44253,
+   "lo": -3.64825,
+   "il": "arbol-navidad"
+  },
+  {
+   "id": "cabalgata-de-reyes-de-aranjuez-2027-2cdcf7",
+   "ci": "madrid",
+   "n": "Cabalgata de Reyes de Aranjuez 2027",
+   "c": [
+    "festival-feria"
+   ],
+   "d": "Cabalgata con charangas y pasacalles: C/ Primero de Mayo, Moreras, Príncipe y Stuart hasta la Plaza de la Constitución, donde los Reyes saludan desde el Ayuntamiento.",
+   "ini": "2026-12-17",
+   "fin": "2026-12-23",
+   "dh": "5 ene 18:00",
+   "rec": "Recorrido por Aranjuez",
+   "dir": "Salida en C/ Primero de Mayo; llegada a Plaza de la Constitución",
+   "dis": "",
+   "mun": "Aranjuez",
+   "z": "Este y sureste",
+   "e1": 0,
+   "e2": 12,
+   "et": "Todos los públicos",
+   "du": "",
+   "p": "Gratis",
+   "g": "si",
+   "url": "",
+   "f": "https://www.aranjuez.es/wp-content/uploads/2026/12/PROGRAMACION-NAVIDAD-20262027-ARANJUEZ.pdf",
+   "es": "",
+   "cu": "no",
+   "x": {
+    "r": "libre",
+    "ac": "Acceso preferente para niños con TEA"
+   },
+   "b": {},
+   "la": 40.03549,
+   "lo": -3.59255,
+   "il": "corona",
+   "fl": "l"
+  },
+  {
+   "id": "41-muestra-del-libro-infantil-y-juvenil-biblioteca-2026-12-14-79aaf",
+   "ci": "madrid",
+   "n": "41ª Muestra del Libro Infantil y Juvenil - Biblioteca María Zambrano",
+   "c": [
+    "exposicion"
+   ],
+   "d": "La Muestra del Libro Infantil y Juvenil es una selección de las novedades literarias más destacadas publicadas en el año anterior, que sirve de guía y ayuda a la hora de valorar y recomendar libros, convirtiéndose en una herramienta útil para personal bibliotecario, educadores/as, padres y madres y, por supuesto, los propios lectores y lectoras, y que este año celebra ya su 41ª edición. Los libros",
+   "ini": "2026-12-17",
+   "fin": "2026-12-23",
+   "dh": "del 14 dic al 30 dic · todos los días",
+   "rec": "Biblioteca Pública Municipal María Zambrano (Tetuán)",
+   "dir": "Plaza Donoso 5, 28029 Madrid",
+   "dis": "Tetuan",
+   "mun": "Madrid",
+   "z": "Madrid capital",
+   "e1": 10,
+   "e2": 12,
+   "et": "Público infantil",
+   "du": "",
+   "p": "Gratis",
+   "g": "si",
+   "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=2cc66f4236d30a10VgnVCM200000f921e388RCRD",
+   "f": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=2cc66f4236d30a10VgnVCM200000f921e388RCRD",
+   "es": "",
+   "cu": "si",
+   "x": {
+    "acs": "si",
+    "tr": "Metro Ventilla (L9) · Bus 42"
+   },
+   "b": {
+    "accesible": "si"
+   },
+   "la": 40.469028,
+   "lo": -3.697555,
+   "il": "lectura-cojines",
+   "fl": "a"
+  },
+  {
+   "id": "agotado-x",
+   "ci": "madrid",
+   "n": "Función agotada",
+   "c": [
+    "teatro-titeres"
+   ],
+   "d": "Nueva versión musical de 101 Dálmatas con hip-hop y estética de los 90, en la que Cruella es una influencer celosa de unos perros virales.",
+   "ini": "2026-12-19",
+   "fin": "2026-12-20",
+   "dh": "fines de semana; dom 17:00 y 19:30; función especial mié 23 dic (sin función 31 oct, 21 nov ni 26 dic)",
+   "rec": "Gran Teatro CaixaBank Príncipe Pío",
+   "dir": "Cuesta de San Vicente, 44, 28008 Madrid",
+   "dis": "Moncloa-Aravaca (Príncipe Pío)",
+   "mun": "Madrid",
+   "z": "Madrid capital",
+   "e1": 0,
+   "e2": 10,
+   "et": "",
+   "du": "Aprox. 1 h 30 min",
+   "p": "desde 28,50 € (menores de 3 sin asiento gratis)",
+   "g": "no",
+   "url": "https://tickets.oneboxtds.com/laestacion/events/39856?sessionView=LIST",
+   "f": "https://www.esmadrid.com/agenda/101-dalmatas-show-gran-teatro-caixabank-principe-pio",
+   "es": "agotado",
+   "cu": "si",
+   "x": {
+    "r": "entrada",
+    "bb": "Menores de 3 años no pagan si no ocupan asiento",
+    "tr": "Metro Príncipe Pío (L6, L10, R) · Cercanías Príncipe Pío · Bus 3, 25, 33, 39, 41, 46, 62, 75"
+   },
+   "b": {},
+   "la": 40.421151,
+   "lo": -3.714713,
+   "il": "perritos",
+   "pf": {
+    "u": "persona",
+    "fu": 3,
+    "b": 28.5,
+    "d": 1
+   }
+  },
+  {
+   "id": "pasado-x",
+   "ci": "madrid",
+   "n": "Ya pasó",
+   "c": [
+    "teatro-titeres"
+   ],
+   "d": "Musical familiar en el que Alicia sigue al Conejo Blanco y se enfrenta a la Reina de Corazones.",
+   "ini": "2026-12-01",
+   "fin": "2026-12-10",
+   "dh": "12:00 los días 1 y 29 nov, 7, 13, 19 y 26 dic, 10 y 31 ene",
+   "rec": "Teatro Lara (Sala Cándido Lara)",
+   "dir": "C/ Corredera Baja de San Pablo, 15, 28004 Madrid",
+   "dis": "Centro (Malasaña)",
+   "mun": "Madrid",
+   "z": "Madrid capital",
+   "e1": 3,
+   "e2": 10,
+   "et": "Público familiar",
+   "du": "1 h 30 min",
+   "p": "desde 15 €",
+   "g": "no",
+   "url": "https://tickets.oneboxtds.com/entradas.teatrolara/events/28982?hl=es-ES",
+   "f": "https://teatrolara.com/programacion/alicia-en-el-pais-de-las-maravillas",
+   "es": "",
+   "cu": "si",
+   "x": {
+    "r": "entrada",
+    "a": "paga",
+    "bb": "Menores de 2 años gratis si no ocupan butaca",
+    "acs": "no",
+    "acn": "Escaleras a la sala Cándido Lara con salvaescaleras (avisar antes; máx. 150 kg, 80 cm); sin ascensor; entradas PMR por email a info@teatrolara.org",
+    "tr": "Metro Callao (L3, L5), Tribunal (L1, L10) · Bus 1, 2, 3, 44, 46, 74, 75, 133, 146, 147, 148",
+    "ap": "Parkings públicos de pago cercanos (Tudescos, Garaje Luna, Garaje Pizarro)"
+   },
+   "b": {
+    "carrito_entra": "no",
+    "carrito_aparcar": "si",
+    "accesible": "no"
+   },
+   "la": 40.42209,
+   "lo": -3.704433,
+   "il": "musical",
+   "pf": {
+    "u": "persona",
+    "b": 15,
+    "d": 1
+   }
+  }
+ ]
+}

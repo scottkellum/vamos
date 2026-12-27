@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { FEED_URL, GUIDE_PAGES, KIDS_GUIDE, LANGS, LISTING_PAGES, SCHOOL_CALENDAR_URL, SITE_NAME, TIMEZONE } from './config.js';
+import { CANWEGOO, FEED_URL, GUIDE_PAGES, KIDS_GUIDE, LANGS, LISTING_PAGES, SCHOOL_CALENDAR_URL, SITE_NAME, TIMEZONE } from './config.js';
+import { addDays, madridToUtc, sessionEnd } from './dates.js';
 import { HERO_WIDTHS } from './hero.js';
 import { LANG_NAME, LOCALE, UI } from './i18n.js';
 import { ICONS } from './icons.js';
@@ -10,6 +11,8 @@ const date = (iso) => new Date(`${iso}T12:00:00Z`);
 const fmt = (lang, opts) => new Intl.DateTimeFormat(LOCALE[lang], { timeZone: 'UTC', ...opts });
 const capital = (s, lang) => s.charAt(0).toLocaleUpperCase(LOCALE[lang]) + s.slice(1);
 const dayName = (lang, iso) => capital(fmt(lang, { weekday: 'long' }).format(date(iso)), lang);
+// When something is over, in UTC milliseconds. The page script hides it from then on (src/client.js).
+const doneAt = (iso) => madridToUtc(addDays(iso, 1), '00:00').getTime();
 
 const mapsUrl = (item) =>
   `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: [item.venue, item.address || 'Madrid'].filter(Boolean).join(', ') })}`;
@@ -25,7 +28,7 @@ function forecast(day, lang) {
   const t = UI[lang];
   const w = day.weather;
   const num = new Intl.NumberFormat(LOCALE[lang]);
-  return `<li><a class="sky" href="#${lang}-${day.date}">
+  return `<li data-done="${doneAt(day.date)}"><a class="sky" href="#${lang}-${day.date}">
 <span class="sky-day">${esc(dayName(lang, day.date))}</span>
 <span class="sky-date">${esc(fmt(lang, { day: 'numeric', month: 'long' }).format(date(day.date)))}</span>
 ${w ? `${ICONS[w.condition]}
@@ -41,7 +44,7 @@ function timeCell(item, sessions, lang, withDay) {
   return sessions.map((s) => {
     const clock = s.start ? `${s.start}${s.end ? `–${s.end}` : ''}` : t.noTime;
     const label = withDay ? `${fmt(lang, { weekday: 'short', day: 'numeric' }).format(date(s.date))}, ${s.start ? clock : t.noTime.toLocaleLowerCase(LOCALE[lang])}` : clock;
-    return `<a class="time${s.start ? '' : ' tbc'}${withDay ? ' dated' : ''}" href="/ics/${esc(icsName(item, s, lang))}" download title="${t.addTo}">${esc(label)}<span class="vh">. ${t.addTo}</span></a>`;
+    return `<a class="time${s.start ? '' : ' tbc'}${withDay ? ' dated' : ''}" data-done="${sessionEnd(s).getTime()}" href="/ics/${esc(icsName(item, s, lang))}" download title="${t.addTo}">${esc(label)}<span class="vh">. ${t.addTo}</span></a>`;
   }).join('\n');
 }
 
@@ -68,16 +71,21 @@ ${rows.join('\n')}
 </tbody>
 </table>`;
 
+// Shown by the page script when every plan in a table is over.
+const allDone = (text) => `<p class="quiet all-done" hidden>${text}</p>`;
+
 function daySection(day, items, lang) {
   const id = `${lang}-${day.date}`;
   const on = items
     .map((item) => ({ item, sessions: item.sessions.filter((s) => s.date === day.date) }))
     .filter((x) => x.sessions.length)
     .sort((a, b) => (a.sessions[0].start || '99').localeCompare(b.sessions[0].start || '99') || b.item.fit - a.item.fit);
-  return `<section id="${id}">
+  // A day stays until midnight, or until its last plan ends if that runs later (a show from 22:00 to 01:00).
+  const done = Math.max(doneAt(day.date), ...on.flatMap((x) => x.sessions.map((s) => sessionEnd(s).getTime())));
+  return `<section id="${id}" data-done="${done}">
 <h2 id="${id}-h">${esc(dayName(lang, day.date))} <span>${esc(fmt(lang, { day: 'numeric', month: 'long' }).format(date(day.date)))}</span></h2>${day.holiday ? `
 <p class="holiday">${esc(day.holiday[lang])}</p>` : ''}
-${on.length ? table(on.map((x) => row(x.item, x.sessions, lang)), lang, `${id}-h`) : `<p class="quiet">${UI[lang].emptyDay}</p>`}
+${on.length ? `${table(on.map((x) => row(x.item, x.sessions, lang)), lang, `${id}-h`)}\n${allDone(UI[lang].dayDone)}` : `<p class="quiet">${UI[lang].emptyDay}</p>`}
 </section>`;
 }
 
@@ -85,7 +93,7 @@ function tripSection(key, items, lang) {
   const id = `${lang}-${key}`;
   return `<section id="${id}">
 <h2 id="${id}-h">${UI[lang][key]}</h2>
-${items.length ? table(items.map((i) => row(i, i.sessions, lang, true)), lang, `${id}-h`) : `<p class="quiet">${UI[lang].empty}</p>`}
+${items.length ? `${table(items.map((i) => row(i, i.sessions, lang, true)), lang, `${id}-h`)}\n${allDone(UI[lang].empty)}` : `<p class="quiet">${UI[lang].empty}</p>`}
 </section>`;
 }
 
@@ -102,6 +110,7 @@ ${e.days.map((d) => forecast(d, lang)).join('\n')}
 </ul>
 </div>
 <div class="plans">
+<p class="ended" hidden>${t.ended}</p>
 ${e.days.map((d) => daySection(d, e.events, lang)).join('\n')}
 ${tripSection('around', e.around, lang)}
 ${tripSection('getaways', e.getaways, lang)}
@@ -117,7 +126,7 @@ function footer(e, lang) {
   const credit = hero.kind === 'photo'
     ? `${t.photo}: <a href="${esc(hero.credit.url)}">${esc(hero.credit.author)}</a>, <a href="${esc(hero.credit.licenseUrl)}">${esc(hero.credit.license)}</a> (${t.cropped})`
     : t.generated;
-  const sources = [FEED_URL, KIDS_GUIDE, ...LISTING_PAGES.slice(0, 1), LISTING_PAGES[2], ...GUIDE_PAGES, SCHOOL_CALENDAR_URL];
+  const sources = [FEED_URL, KIDS_GUIDE, CANWEGOO, ...LISTING_PAGES.slice(0, 1), LISTING_PAGES[2], ...GUIDE_PAGES, SCHOOL_CALENDAR_URL];
   const updated = new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: TIMEZONE }).format(new Date(e.generatedAt));
   return `<div data-l="${lang}" lang="${lang}">
 <p>${t.prices}</p>

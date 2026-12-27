@@ -22,6 +22,8 @@ export const COORDS = { latitude: 40.434, longitude: -3.704 };
 export const FEED_URL = 'https://madrid-events-calendar-rss.netlify.app/';
 /** A family events guide; its calendar and weekly roundup are read first. */
 export const KIDS_GUIDE = 'https://madridwithkids.com/';
+/** Children's plans across the Comunidad de Madrid; read from the data file behind its search page. */
+export const CANWEGOO = 'https://canwegoo.com/madrid/buscar/';
 export const SCHOOL_CALENDAR_URL = 'https://www.comunidad.madrid/educacion/calendario-escolar';
 
 /** Pages we download ourselves and hand to Gemini as compact text. */

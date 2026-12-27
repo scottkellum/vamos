@@ -46,3 +46,16 @@ export function madridToUtc(date, time) {
   const first = new Date(guess.getTime() - offset(guess));
   return new Date(guess.getTime() - offset(first));
 }
+
+/** Plans with a start but no end are assumed to last this long, here and in the .ics files. */
+export const DEFAULT_MINUTES = 90;
+
+/**
+ * When a session is over, as a UTC Date. An end earlier than the start runs past
+ * midnight; a session without a time lasts until the day is over.
+ */
+export function sessionEnd(s) {
+  if (!s.start) return madridToUtc(addDays(s.date, 1), '00:00');
+  if (s.end) return madridToUtc(s.end > s.start ? s.date : addDays(s.date, 1), s.end);
+  return new Date(madridToUtc(s.date, s.start).getTime() + DEFAULT_MINUTES * 60_000);
+}

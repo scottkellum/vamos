@@ -28,6 +28,7 @@ Scheduled functions run only on the published production deploy. If you lock aut
 | Forecast | Open-Meteo (no key needed) |
 | City events feed | Parsed by code, so titles, dates and links are exact. Gemini adds descriptions and missing times. |
 | [Madrid with Kids](https://madridwithkids.com/) calendar | Read by code from the site's public events API, so titles, times, venues and links are exact. Gemini adds a description and the family price. These events, like the feed's, always make the page. |
+| [Canwegoo](https://canwegoo.com/madrid/buscar/) listings | Read by code from the public data file behind its search page. Code keeps plans on during the edition that suit a 3- and a 6-year-old within 10 km of Chamberí, leaving out sold-out shows and day camps: the nearest 120 go to Gemini. Gemini picks up to 20 and reads each plan's schedule text to place it on the right days. Names, venues and links (Canwegoo's page for each plan) come from the listing. |
 | Madrid with Kids weekly roundup | Gemini picks out what's on during the edition's days and checks each plan's own page. These picks rank ahead of other search results. |
 | Other events, day trips, getaways | Six more narrow Gemini requests in parallel |
 | Checks | Code: wrong dates, duplicates, dead links, and pages that don't mention the event are dropped |

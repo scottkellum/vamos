@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { addDays, madridToUtc } from './dates.js';
+import { addDays, madridToUtc, sessionEnd } from './dates.js';
 
 const escape = (s) => s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
 
@@ -31,11 +31,7 @@ export function ics(item, session, lang, stamp) {
   const t = item.text[lang];
   let when;
   if (session.start) {
-    const start = madridToUtc(session.date, session.start);
-    const end = session.end
-      ? madridToUtc(session.end > session.start ? session.date : addDays(session.date, 1), session.end)
-      : new Date(start.getTime() + 90 * 60_000);
-    when = [`DTSTART:${utc(start)}`, `DTEND:${utc(end)}`];
+    when = [`DTSTART:${utc(madridToUtc(session.date, session.start))}`, `DTEND:${utc(sessionEnd(session))}`];
   } else {
     when = [`DTSTART;VALUE=DATE:${day(session.date)}`, `DTEND;VALUE=DATE:${day(addDays(session.date, 1))}`, 'TRANSP:TRANSPARENT'];
   }

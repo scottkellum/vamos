@@ -163,3 +163,16 @@ test('summer lasts until the new school year really starts', () => {
     assert.deepEqual(daysOff(editionWindow('2027-09-01'), list).map((d) => d.date.slice(8)), ['02', '03', '04', '05', '06', '07']);
   }
 });
+
+test('Canwegoo: free listings stay free, plans Gemini could not place are dropped', async () => {
+  const { mergeCanwegoo } = await import('../src/assemble.js');
+  const listing = (id, over = {}) => ({ id, title: id, url: `https://canwegoo.com/madrid/plan/${id}/`, venue: 'V', address: 'A', description: 'First. Second.', from: '2026-12-19', to: '2026-12-20', free: false, ...over });
+  const out = mergeCanwegoo([listing('a', { free: true }), listing('b')], [
+    { id: 'a', summary: '', sessions: [{ date: '2026-12-19', start: '11:00', end: null }], price: { kind: 'paid', min: 20, max: 20 }, fit: 4 },
+    { id: 'b', summary: 'x', sessions: [{ date: '2026-12-23', start: '11:00', end: null }], price: { kind: 'free' }, fit: 5 },
+    { id: 'zzz', summary: 'invented', sessions: [{ date: '2026-12-19', start: '11:00', end: null }], fit: 5 },
+  ], ['2026-12-19', '2026-12-20', '2026-12-23']);
+  assert.deepEqual(out.map((i) => i.title), ['a']);
+  assert.deepEqual(out[0].price, { kind: 'free' });
+  assert.equal(out[0].summary, 'First.');
+});

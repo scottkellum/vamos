@@ -17,6 +17,8 @@ export const UI = {
     sources: 'Fuentes', weather: 'Datos meteorológicos de Open-Meteo',
     sample: 'Edición de muestra', empty: 'Esta semana no hay sugerencias en esta sección.',
     emptyDay: 'No hemos encontrado planes para este día.',
+    dayDone: 'Los planes de hoy ya han terminado.',
+    ended: 'Los planes de esta semana ya han pasado. Pronto habrá una nueva edición.',
   },
   en: {
     title: 'Weekend in Madrid',
@@ -33,6 +35,8 @@ export const UI = {
     sources: 'Sources', weather: 'Weather data by Open-Meteo',
     sample: 'Sample edition', empty: 'No suggestions in this section this week.',
     emptyDay: 'We found no plans for this day.',
+    dayDone: "Today's plans are over.",
+    ended: "This week's plans are over. A new edition is coming soon.",
   },
   ru: {
     title: 'Выходные в Мадриде',
@@ -49,7 +53,10 @@ export const UI = {
     sources: 'Источники', weather: 'Данные о погоде: Open-Meteo',
     sample: 'Пробный выпуск', empty: 'На этой неделе предложений в этом разделе нет.',
     emptyDay: 'На этот день планов не нашлось.',
-  },  pt: {
+    dayDone: 'Планы на сегодня закончились.',
+    ended: 'Планы этой недели уже прошли. Скоро выйдет новый выпуск.',
+  },
+  pt: {
     title: 'Fim de semana em Madrid',
     description: 'Planos em família, a previsão do tempo e escapadinhas de comboio para este fim de semana em Madrid.',
     columns: ['Nome', 'Descrição', 'Hora', 'Local', 'Preço'],
@@ -64,5 +71,7 @@ export const UI = {
     sources: 'Fontes', weather: 'Dados meteorológicos da Open-Meteo',
     sample: 'Edição de exemplo', empty: 'Esta semana não há sugestões nesta secção.',
     emptyDay: 'Não encontrámos planos para este dia.',
+    dayDone: 'Os planos de hoje já terminaram.',
+    ended: 'Os planos desta semana já passaram. Em breve haverá uma nova edição.',
   },
 };

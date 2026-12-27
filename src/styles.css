@@ -27,6 +27,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .panel :focus-visible { outline-color: var(--sun); }
+[hidden] { display: none !important; } /* past plans, hidden by the page script, even where a layout sets display */
 .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Language: all three are in the page; the one on <html lang> shows. */
@@ -82,7 +83,8 @@ tbody :is(th, td):last-child { padding-right: 0; }
 .c-time { font-variant-numeric: tabular-nums; }
 .c-price { font-variant-numeric: tabular-nums; text-align: right !important; }
 .time { display: block; width: fit-content; }
-.time + .time { margin-top: .35rem; }
+.time:not([hidden]) ~ .time { margin-top: .35rem; } /* hidden: that time is over */
+.ended { margin-top: clamp(2.5rem, 6vw, 5rem); font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.15; text-wrap: balance; }
 .travel { display: block; margin-top: .35rem; color: var(--quiet); }
 .quiet { color: var(--quiet); }
 section > .quiet { padding-top: 1rem; }
@@ -110,7 +112,7 @@ footer p + p { margin-top: .6rem; }
 
   /* Forecast: one line per day, so the days compare at a glance. */
   .skies { display: block; }
-  .skies li + li { border-top: 1px solid #ffffff38; }
+  .skies li:not([hidden]) ~ li { border-top: 1px solid #ffffff38; }
   .sky { grid-template-columns: minmax(0, 1fr) auto 6.25rem; column-gap: .75rem; padding: .7rem 0; }
   .sky > * { grid-column: 1; }
   .sky-day { font-size: 1.625rem; }
@@ -131,10 +133,10 @@ footer p + p { margin-top: .6rem; }
   .c-time { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .c-place { grid-column: 2 / -1; grid-row: 2; }
   .c-desc { grid-column: 1 / -1; grid-row: 4; }
-  tr:has(.time + .time, .dated) .c-time { grid-column: 1 / -1; }
-  tr:has(.time + .time, .dated) .c-place { grid-column: 1 / -1; grid-row: 3; }
+  tr:has(.time:not([hidden]) ~ .time:not([hidden]), .dated) .c-time { grid-column: 1 / -1; }
+  tr:has(.time:not([hidden]) ~ .time:not([hidden]), .dated) .c-place { grid-column: 1 / -1; grid-row: 3; }
   .c-time:empty + .c-place { grid-column: 1 / -1; }
-  .time, .time + .time { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: 0 .7rem; background: var(--tint); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .time, .time:not([hidden]) ~ .time { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: 0 .7rem; background: var(--tint); color: var(--ink); font-weight: 700; text-decoration: none; }
   .time.tbc { padding: 0; background: none; color: var(--link); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; }
   .c-place a { display: block; padding: .7rem 0; line-height: 1.3; overflow-wrap: anywhere; }
   .c-time:empty, .c-place:empty { display: none; }

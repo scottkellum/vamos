@@ -33,6 +33,11 @@ function reply(body) {
   if (prompt.includes('Madrid with Kids calendar') || prompt.includes('family events guide')) {
     return { items: block().map((i) => ({ id: i.id, summary: `Guide: ${i.title}`, venue: 'Wrong venue', address: '', sessions: [], price: i.ticket ? { kind: 'paid', min: i.ticket.min * 3, max: i.ticket.max * 4 } : { kind: 'unknown', min: null, max: null }, fit: 5 })) };
   }
+  if (prompt.includes('Canwegoo')) {
+    // Dálmatas: one session in range, one before the edition, one on a date the listing doesn't run (Alicia is 19 Dec only).
+    return { items: block().map((i) => ({ id: i.id, summary: `Canwegoo: ${i.title}`, venue: 'Wrong venue', address: '', price: { kind: 'paid', min: 100, max: 114 }, fit: 5,
+      sessions: i.title.startsWith('101') ? [{ date: '2026-12-19', start: '12:00', end: null }, { date: '2026-12-12', start: '12:00', end: null }] : [{ date: '2026-12-19', start: '12:00', end: null }, { date: '2026-12-20', start: '12:00', end: null }] })) };
+  }
   if (prompt.includes('weekly picks') || prompt.includes("this week's roundup")) return { items: [item('Copiar', { venue: 'Nave 10 Matadero' })] };
   if (prompt.includes('city council')) return { items: block().map((i) => ({ id: i.id, summary: 'From the feed', venue: 'Somewhere else', address: '', sessions: i.sessions, price: { kind: 'free', min: null, max: null }, fit: 4 })) };
   if (prompt.includes('children\'s events')) return { items: [item('Títeres de la luna'), item('Muerto'), item('Evento antiguo', { sessions: [{ date: '2025-12-20', start: '12:00', end: null }] }), item('<script>alert(1)</script>', { venue: '"><img src=x onerror=alert(1)>' })] };
@@ -69,6 +74,7 @@ before(async () => {
 
   const feed = await readFile(new URL('../fixtures/feed.html', import.meta.url), 'utf8');
   const guide = JSON.parse(await readFile(new URL('../fixtures/madridwithkids.json', import.meta.url), 'utf8'));
+  const canwegoo = JSON.parse(await readFile(new URL('../fixtures/canwegoo.json', import.meta.url), 'utf8'));
   globalThis.fetch = async (input, init) => {
     const url = String(input?.url ?? input);
     if (url.startsWith(baseUrl)) return realFetch(input, init);
@@ -78,6 +84,8 @@ before(async () => {
     if (url.includes('madridwithkids.com/wp-json/wp/v2/posts')) {
       return Response.json([{ date: '2026-12-13T12:00:00', link: 'https://madridwithkids.com/things-to-do-december-12-20/', title: { rendered: 'Things to do in Madrid with Kids (December 12 &#8211; 20)' }, content: { rendered: '<p>MY WEEKLY PICK <a href="https://tienda.example.es/copiar/">Copiar</a></p>' } }]);
     }
+    if (url === 'https://canwegoo.com/madrid/buscar/') return html('<link rel="preload" href="/core-madrid.json?v=1" as="fetch">');
+    if (url === 'https://canwegoo.com/core-madrid.json?v=1') return Response.json(canwegoo);
     if (url.includes('calendario-escolar')) return html('<a href="https://www.comunidad.madrid/docs/2026-10/calendario-escolar_26-27.pdf?VersionId=TMm19LC9asrZNLdrBtdv_avtVNWH77h8">x</a>');
     if (url.includes('open-meteo')) {
       const time = []; for (let d = 19; d <= 23; d++) time.push(`2026-12-${d}`);
@@ -116,6 +124,15 @@ test('a full edition', async () => {
   assert.equal(edition.events.find((e) => e.title === 'Belenes de la Comunidad').price.kind, 'free');
   assert.ok(!titles.includes('Old event'));
   assert.ok(titles.includes('Copiar'), 'weekly pick kept');
+  const cwgPrompt = seen.find((r) => /Canwegoo/.test(r.body.input)).body.input;
+  for (const gone of ['Campamento', 'Aranjuez', 'Muestra del Libro', 'Función agotada', 'Ya pasó']) assert.ok(!cwgPrompt.includes(gone), `${gone} filtered out before Gemini`);
+  const dalmatas = edition.events.find((e) => e.title === '101 Dálmatas, The Show');
+  assert.equal(dalmatas.source, 'canwegoo');
+  assert.equal(dalmatas.url, 'https://canwegoo.com/madrid/plan/101-dalmatas-the-show-f63f93/');
+  assert.equal(dalmatas.venue, 'Gran Teatro CaixaBank Príncipe Pío', 'listing facts are not overwritten');
+  assert.deepEqual(dalmatas.sessions.map((s) => s.date), ['2026-12-19'], 'only dates in the edition');
+  const alicia = edition.events.find((e) => e.title.startsWith('Alicia en el País'));
+  assert.deepEqual(alicia.sessions.map((s) => s.date), ['2026-12-19'], 'only dates the listing runs');
   assert.match(seen.find((r) => /roundup from Madrid with Kids/.test(r.body.input)).body.input, /tienda\.example\.es\/copiar/);
   const galileo = edition.events.find((e) => e.title.startsWith('Escuela de pequeños'));
   assert.equal(galileo.venue, 'Centro Cultural Galileo (Chamberí)', 'feed facts are not overwritten');
