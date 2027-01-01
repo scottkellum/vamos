@@ -1,0 +1,39 @@
+# Backup for Netlify's scheduled function (netlify/functions/weekly-rebuild.mjs).
+# After the Wednesday 02:00 UTC build, and once a day, it checks that the live site
+# shows the current week and starts a build only if it doesn't. Run it by hand from
+# the Actions tab to start a build now. Needs the secret BUILD_HOOK_URL and the
+# variable SITE_URL (Settings → Secrets and variables → Actions).
+name: Weekly edition
+
+on:
+  schedule:
+    - cron: '17 3,9,15 * * 3' # Wednesdays, after the 02:00 build
+    - cron: '17 6 * * *'      # every morning, in case a whole Wednesday failed
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Start a new edition even if this week's is already live
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-edition
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Start a build if the live site is out of date
+        run: node scripts/trigger.js ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
+        env:
+          BUILD_HOOK_URL: ${{ secrets.BUILD_HOOK_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}

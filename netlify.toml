@@ -10,3 +10,5 @@
 
 [functions]
   directory = "netlify/functions"
+  # Bundles weekly-rebuild.mjs and the src/ files it imports the same way the local test does.
+  node_bundler = "esbuild"

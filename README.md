@@ -6,21 +6,39 @@ A one-page family weekend guide to Madrid in Spanish, English, Russian and Portu
 
 1. Push this repository to GitHub and import it in Netlify. `netlify.toml` already has the build settings.
 2. Create a Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) on a project **with billing enabled**. Google Search and image generation have no free API tier.
-3. In Netlify, open **Project configuration → Build & deploy** (or **Developer settings**) **→ Build hooks** and create a hook for the `main` branch.
-4. Under **Environment variables**, add both of these and mark them as secret:
-   - `GEMINI_API_KEY`: the key
-   - `BUILD_HOOK_URL`: the hook's URL
-5. Deploy. To test the weekly build, run `curl -X POST -d weekly "$BUILD_HOOK_URL"`: a build started by the hook always researches a new edition. (**Functions → weekly-rebuild → Run now** only builds if the live site shows an out-of-date week, unless you run it between 02:00 and 08:00 UTC.)
+3. In Netlify, open **Project configuration → Developer settings → Continuous deployment → Build hooks** and create a hook for the `main` branch.
+4. Under **Project configuration → Environment variables**, add both of these and tick **Contains secret values**. If your plan shows scopes, choose at least **Builds** and **Functions**; without a scope picker, every variable already reaches both.
+   - `GEMINI_API_KEY`: the key (the build needs it)
+   - `BUILD_HOOK_URL`: the hook's URL (the scheduled function needs it)
+5. Deploy. Functions only see environment variables from the deploy they came with, so after adding or changing one, deploy again (**Deploys → Trigger deploy**). Then check **Cloud compute → Functions**: `weekly-rebuild` should have a **Scheduled** badge and show its next run.
+6. Set up the GitHub backup: in the repository's **Settings → Secrets and variables → Actions**, add the secret `BUILD_HOOK_URL` (the same hook URL) and, under **Variables**, `SITE_URL` (the site's address, such as `https://example.netlify.app`).
+7. Test both paths:
+   - Netlify: **Cloud compute → Functions → weekly-rebuild → Run now**. Outside Wednesday 02:00–08:00 UTC it only builds if the site is out of date; its log says what it decided.
+   - GitHub: **Actions → Weekly edition → Run workflow**. A deploy titled "Manual edition (GitHub)" should appear under **Deploys** in Netlify within seconds and finish in a few minutes.
 
 The first deploy fails with a clear message if it runs before the key is added. Add the key and deploy again.
 
 ## How the weekly run works
 
-`netlify/functions/weekly-rebuild.mjs` runs on Wednesdays at 02:00 UTC (03:00 in Madrid in winter, 04:00 in summer) and calls the build hook. A build started by the hook always fetches new data and asks Gemini for a new edition covering Thursday to the following Wednesday. The build (`scripts/build.js`) does the work, because scheduled functions are limited to 30 seconds.
+Two schedules start builds through the same build hook, and a build started by the hook always fetches new data and asks Gemini for a new edition covering Thursday to the following Wednesday. The build (`scripts/build.js`) does the work, because scheduled functions are limited to 30 seconds.
 
-The function runs again at 08:00 and 14:00 UTC. If the live site still shows last week, because the 02:00 build failed, it starts another build; otherwise it does nothing, so a good week costs one Gemini run. The logic is in `src/schedule.js`.
+- **Netlify** (`netlify/functions/weekly-rebuild.mjs`) runs on Wednesdays at 02:00 UTC (03:00 in Madrid in winter, 04:00 in summer) and always starts a build. It runs again at 08:00 and 14:00 UTC, and builds again only if the live site still shows last week.
+- **GitHub Actions** (`.github/workflows/weekly.yml`) is the backup. It runs on Wednesdays at 03:17, 09:17 and 15:17 UTC and every morning at 06:17 UTC. It reads the live `edition.json` and starts a build only if the site shows an older week, so a good week still costs one Gemini run. A run that can't start a build, or can't read the live site, fails; GitHub notifies whoever last edited the schedule in `weekly.yml` (by email, if Actions notifications are on in their GitHub settings). The run log says what it found.
 
-Scheduled functions run only on the published production deploy. If you lock auto-publishing in Netlify, the weekly build is made but not published.
+The decision logic is in `src/schedule.js`. Both checks need to read `edition.json` from the live site, so they can't help while the site is password-protected.
+
+Scheduled functions run only on the published deploy, and the schedule comes from that deploy: a deploy made without the function (by CLI or drag and drop) has no schedule. If you lock auto-publishing or stop builds in Netlify, the weekly build doesn't go live.
+
+In a public repository, GitHub turns scheduled workflows off after 60 days without a commit. If **Actions** says the workflow is disabled, turn it back on there.
+
+### If the site didn't update
+
+1. **Netlify → Deploys**: look for a deploy titled "Weekly edition" on Wednesday. If there is one and it failed, its log says why; the site that was live stays up. A build also fails if Netlify's secret scanning finds a key in the output.
+2. If there is none, open **Cloud compute → Functions → weekly-rebuild**. No function, or no **Scheduled** badge, means the published deploy doesn't include it. An error about `BUILD_HOOK_URL` means the variable is missing, isn't available to functions, or was added after the last deploy. Function logs may only go back 24 hours, so press **Run now** to see a fresh one.
+3. **GitHub → Actions → Weekly edition** shows each backup run and what it decided.
+4. Check that the build hook still exists and builds `main`; that builds are active (**Project configuration → Developer settings → Continuous deployment → Build settings → Build status**); and that the team hasn't run out of credits, which pauses projects and stops new deploys (**Team → Billing**).
+
+## What the build does
 
 | Step | Done by |
 | --- | --- |

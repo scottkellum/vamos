@@ -5,10 +5,10 @@
 // and this only pulls the trigger.
 import { shouldRebuild, startBuild } from '../../src/schedule.js';
 
-export default async () => {
+export default async (req, context) => {
   const hook = process.env.BUILD_HOOK_URL;
-  if (!hook) throw new Error('BUILD_HOOK_URL is not set: create a build hook in Netlify and add its URL as an environment variable.');
-  const { build, why } = await shouldRebuild({ site: process.env.URL });
+  if (!hook) throw new Error('BUILD_HOOK_URL is not set for functions: add it under Environment variables with the Functions scope, then redeploy.');
+  const { build, why } = await shouldRebuild({ site: context?.site?.url || process.env.URL });
   console.log(build ? `Starting a build: ${why}` : `No build needed: ${why}`);
   if (build) await startBuild(hook);
 };
